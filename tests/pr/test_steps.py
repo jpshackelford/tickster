@@ -12,18 +12,24 @@ import pytest
 from rich.cells import cell_len
 from rich.console import Console
 
-from src.__main__ import main
-from src.board import config as board_config
-from src.norms import store as norms_store
-from src.norms.model import CI, Actors, Norms, Review
-from src.pr.checks import OUTCOME_FAILED, OUTCOME_PASSED, OUTCOME_PENDING, CheckContext, PRChecks
-from src.pr.cli import list_cmd as pr_list
-from src.pr.cli import steps_cmd
-from src.pr.history import process_pr_data
-from src.pr.models import CIStatus, PRInfo, PRListResult, PRState
-from src.pr.reports import MANUAL_TEST_STEPS
-from src.pr.reviewers import ReviewerState
-from src.pr.steps import (
+from tickster.__main__ import main
+from tickster.board import config as board_config
+from tickster.norms import store as norms_store
+from tickster.norms.model import CI, Actors, Norms, Review
+from tickster.pr.checks import (
+    OUTCOME_FAILED,
+    OUTCOME_PASSED,
+    OUTCOME_PENDING,
+    CheckContext,
+    PRChecks,
+)
+from tickster.pr.cli import list_cmd as pr_list
+from tickster.pr.cli import steps_cmd
+from tickster.pr.history import process_pr_data
+from tickster.pr.models import CIStatus, PRInfo, PRListResult, PRState
+from tickster.pr.reports import MANUAL_TEST_STEPS
+from tickster.pr.reviewers import ReviewerState
+from tickster.pr.steps import (
     STEP_CI,
     STEP_FINDINGS,
     STEP_NAMES,
@@ -37,11 +43,11 @@ from src.pr.steps import (
     step_statuses,
     steps_mark,
 )
-from src.snapshot import store
-from src.snapshot.convert import item_from_pr, snapshot_from_prs
-from src.snapshot.diff import diff_snapshots
-from src.snapshot.models import ItemSnapshot, Snapshot, SnapshotScope
-from src.snapshot.render import render_diff
+from tickster.snapshot import store
+from tickster.snapshot.convert import item_from_pr, snapshot_from_prs
+from tickster.snapshot.diff import diff_snapshots
+from tickster.snapshot.models import ItemSnapshot, Snapshot, SnapshotScope
+from tickster.snapshot.render import render_diff
 
 FIXTURES = Path(__file__).parent / "fixtures"
 OLD = "0945b15" + "0" * 33

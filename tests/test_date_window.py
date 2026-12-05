@@ -4,7 +4,7 @@ from datetime import UTC, datetime
 
 import pytest
 
-from src.date_window import (
+from tickster.date_window import (
     ISSUE_DATE_FIELDS,
     DateWindowError,
     build_date_window,

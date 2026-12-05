@@ -9,9 +9,9 @@ from typing import Any
 import pytest
 from rich.console import Console
 
-from src.issue.cli import list_cmd as issue_list
-from src.issue.models import IssueInfo, IssueListResult, IssueState
-from src.list_table import filters_line, print_filters
+from tickster.issue.cli import list_cmd as issue_list
+from tickster.issue.models import IssueInfo, IssueListResult, IssueState
+from tickster.list_table import filters_line, print_filters
 
 REAL_GET_REPOS = issue_list._get_repos
 NOW = datetime(2026, 10, 1, 12, 0, tzinfo=UTC)
@@ -124,7 +124,7 @@ def test_all_authors(run):
 
 def test_board_repos_are_comma_joined(run, monkeypatch):
     monkeypatch.setattr(issue_list, "_get_repos", REAL_GET_REPOS)
-    monkeypatch.setattr("src.repo.config.get_repos", lambda _name: ["a/b", "c/d"])
+    monkeypatch.setattr("tickster.repo.config.get_repos", lambda _name: ["a/b", "c/d"])
     assert "repos=a/b,c/d" in _filters(run(board_name="mine"))[0]
 
 

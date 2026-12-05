@@ -5,7 +5,7 @@ Shared by the `pr list` and `review` test suites so both paths see the same inpu
 
 import pytest
 
-from src.pr.models import ActionType
+from tickster.pr.models import ActionType
 
 PR_AUTHOR = "alice"
 REVIEWER = "bob"

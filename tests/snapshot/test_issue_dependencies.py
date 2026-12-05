@@ -10,13 +10,13 @@ from datetime import UTC, datetime
 import pytest
 from rich.console import Console
 
-from src.issue.cli import list_cmd as issue_list
-from src.issue.models import IssueInfo, IssueListResult, IssueState, Milestone
-from src.snapshot import store
-from src.snapshot.convert import item_from_issue, snapshot_from_issues
-from src.snapshot.diff import diff_snapshots
-from src.snapshot.models import ChangeKind, ItemSnapshot, Snapshot, SnapshotScope
-from src.snapshot.render import render_diff
+from tickster.issue.cli import list_cmd as issue_list
+from tickster.issue.models import IssueInfo, IssueListResult, IssueState, Milestone
+from tickster.snapshot import store
+from tickster.snapshot.convert import item_from_issue, snapshot_from_issues
+from tickster.snapshot.diff import diff_snapshots
+from tickster.snapshot.models import ChangeKind, ItemSnapshot, Snapshot, SnapshotScope
+from tickster.snapshot.render import render_diff
 
 from .conftest import make_item, make_snapshot
 

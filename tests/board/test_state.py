@@ -1,7 +1,7 @@
 """Tests for state detection rules."""
 
-from src.board.config import BoardConfig
-from src.board.models import (
+from tickster.board.config import BoardConfig
+from tickster.board.models import (
     COLUMN_AGENT_CODING,
     COLUMN_AGENT_REFINEMENT,
     COLUMN_APPROVED,
@@ -14,7 +14,7 @@ from src.board.models import (
     Item,
     ItemType,
 )
-from src.board.state import determine_column, is_active, is_terminal, needs_attention
+from tickster.board.state import determine_column, is_active, is_terminal, needs_attention
 
 
 def make_issue(

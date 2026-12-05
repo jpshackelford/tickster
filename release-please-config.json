@@ -7,7 +7,7 @@
       "changelog-path": "CHANGELOG.md",
       "include-component-in-tag": false,
       "extra-files": [
-        "src/_version.py"
+        "tickster/_version.py"
       ]
     }
   }

@@ -2,11 +2,11 @@ from datetime import date
 
 import pytest
 
-from src.norms import source as norms_source
-from src.norms.gitfetch import GitFetchError, strip_credentials
-from src.norms.source import Fetched, SourceError, fetch_source, parse_source, render_copy
 from tests.norms.conftest import ISSUE_EXAMPLE, git
 from tests.norms.test_github import V1, FakeGitHub
+from tickster.norms import source as norms_source
+from tickster.norms.gitfetch import GitFetchError, strip_credentials
+from tickster.norms.source import Fetched, SourceError, fetch_source, parse_source, render_copy
 
 TODAY = date(2026, 11, 5)
 

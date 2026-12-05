@@ -7,17 +7,17 @@ from datetime import UTC, datetime, timedelta
 import httpx
 import pytest
 
-from src.board import github_api
-from src.board.github_api import GitHubClient
-from src.connection_paging import TRUNCATION_MARKER, ConnectionSpec, complete_connection
-from src.issue.github_api import ISSUE_FIELDS_FRAGMENT, IssueClient
-from src.pr.github_api import PR_FIELDS_FRAGMENT, PRClient
-from src.pr.history import process_pr_data
-from src.review.github_api import ReviewClient
-from src.snapshot.convert import item_from_pr
-from src.snapshot.diff import diff_snapshots
-from src.snapshot.models import ChangeKind
 from tests.snapshot.conftest import make_snapshot
+from tickster.board import github_api
+from tickster.board.github_api import GitHubClient
+from tickster.connection_paging import TRUNCATION_MARKER, ConnectionSpec, complete_connection
+from tickster.issue.github_api import ISSUE_FIELDS_FRAGMENT, IssueClient
+from tickster.pr.github_api import PR_FIELDS_FRAGMENT, PRClient
+from tickster.pr.history import process_pr_data
+from tickster.review.github_api import ReviewClient
+from tickster.snapshot.convert import item_from_pr
+from tickster.snapshot.diff import diff_snapshots
+from tickster.snapshot.models import ChangeKind
 
 BASE = datetime(2024, 1, 1, tzinfo=UTC)
 
@@ -438,7 +438,7 @@ class TestFragments:
         assert fragment.count("pageInfo { hasNextPage endCursor }") == connections
 
     def test_follow_up_query_repeats_the_fragment_selection(self):
-        from src.pr.github_api import PR_TIMELINE
+        from tickster.pr.github_api import PR_TIMELINE
 
         query = PR_TIMELINE.follow_up_query()
         assert "node(id: $id)" in query

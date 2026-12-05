@@ -5,7 +5,7 @@ from unittest.mock import patch
 import httpx
 import pytest
 
-from src.issue.github_api import (
+from tickster.issue.github_api import (
     IssueClient,
     _build_search_query,
     _matches_or_labels,

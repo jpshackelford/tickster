@@ -5,8 +5,8 @@ from datetime import UTC, datetime
 
 import pytest
 
-from src.date_window import build_date_window, field_flag_names
-from src.snapshot.models import ItemSnapshot, Snapshot, SnapshotScope, WindowScope
+from tickster.date_window import build_date_window, field_flag_names
+from tickster.snapshot.models import ItemSnapshot, Snapshot, SnapshotScope, WindowScope
 
 
 def test_scope_hash_stable_across_equal_scopes():

@@ -4,8 +4,8 @@ import json
 import httpx
 import pytest
 
-from src.norms import github
-from src.norms.store import github_loader, load_repo_norms
+from tickster.norms import github
+from tickster.norms.store import github_loader, load_repo_norms
 
 REPO = "octo/hello"
 V1 = 'schema = 1\n[labels]\nstale = ["old"]\n'

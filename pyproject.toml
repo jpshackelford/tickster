@@ -20,23 +20,23 @@ dev = [
 ]
 
 [project.scripts]
-tkt = "src.__main__:main"
+tkt = "tickster.__main__:main"
 
 [build-system]
 requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [tool.hatch.version]
-path = "src/_version.py"
+path = "tickster/_version.py"
 
 [tool.hatch.build.targets.wheel]
-packages = ["src"]
+packages = ["tickster"]
 
 # Ruff configuration
 [tool.ruff]
 target-version = "py312"
 line-length = 100
-src = ["src", "tests"]
+src = ["tickster", "tests"]
 
 [tool.ruff.lint]
 select = [
@@ -56,7 +56,7 @@ ignore = [
 ]
 
 [tool.ruff.lint.isort]
-known-first-party = ["src"]
+known-first-party = ["tickster"]
 
 [tool.ruff.format]
 quote-style = "double"
@@ -65,7 +65,7 @@ indent-style = "space"
 # Basedpyright configuration
 [tool.basedpyright]
 pythonVersion = "3.12"
-include = ["src"]
+include = ["tickster"]
 typeCheckingMode = "standard"
 
 # Suppress warnings for upstream/library typing issues
@@ -95,7 +95,7 @@ addopts = [
 
 # Coverage configuration
 [tool.coverage.run]
-source = ["src"]
+source = ["tickster"]
 branch = true
 omit = ["*/tests/*", "*/__pycache__/*"]
 

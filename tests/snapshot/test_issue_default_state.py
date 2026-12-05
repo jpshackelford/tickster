@@ -6,10 +6,10 @@ import sys
 
 import pytest
 
-from src.__main__ import main
-from src.issue.github_api import IssueClient
-from src.issue.models import IssueListResult
-from src.snapshot import store
+from tickster.__main__ import main
+from tickster.issue.github_api import IssueClient
+from tickster.issue.models import IssueListResult
+from tickster.snapshot import store
 
 
 @pytest.fixture

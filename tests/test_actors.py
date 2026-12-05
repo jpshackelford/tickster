@@ -6,17 +6,17 @@ import re
 
 import pytest
 
-from src.actors import ActorClass, HistoryEvent, classify_actor, iso_utc
-from src.issue.github_api import ISSUE_FIELDS_FRAGMENT
-from src.issue.history import process_issue_data
-from src.norms import store
-from src.norms.model import Norms
-from src.norms.schema import parse_norms
-from src.pr.github_api import PR_FIELDS_FRAGMENT
-from src.pr.history import process_pr_data
-from src.review.github_api import ReviewClient
-from src.snapshot.convert import item_from_pr
-from src.snapshot.models import ItemSnapshot
+from tickster.actors import ActorClass, HistoryEvent, classify_actor, iso_utc
+from tickster.issue.github_api import ISSUE_FIELDS_FRAGMENT
+from tickster.issue.history import process_issue_data
+from tickster.norms import store
+from tickster.norms.model import Norms
+from tickster.norms.schema import parse_norms
+from tickster.pr.github_api import PR_FIELDS_FRAGMENT
+from tickster.pr.history import process_pr_data
+from tickster.review.github_api import ReviewClient
+from tickster.snapshot.convert import item_from_pr
+from tickster.snapshot.models import ItemSnapshot
 
 NORMS_TEXT = """\
 schema = 1

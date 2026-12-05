@@ -10,15 +10,15 @@ from typing import Any
 import pytest
 from rich.console import Console
 
-from src.pr.cli import list_cmd as pr_list
-from src.pr.github_api import PR_FIELDS_FRAGMENT
-from src.pr.history import process_pr_data
-from src.pr.models import CIStatus, PRInfo, PRListResult, PRState
-from src.snapshot import store
-from src.snapshot.convert import item_from_pr
-from src.snapshot.diff import diff_snapshots
-from src.snapshot.models import ChangeKind, ItemSnapshot
-from src.snapshot.render import render_diff
+from tickster.pr.cli import list_cmd as pr_list
+from tickster.pr.github_api import PR_FIELDS_FRAGMENT
+from tickster.pr.history import process_pr_data
+from tickster.pr.models import CIStatus, PRInfo, PRListResult, PRState
+from tickster.snapshot import store
+from tickster.snapshot.convert import item_from_pr
+from tickster.snapshot.diff import diff_snapshots
+from tickster.snapshot.models import ChangeKind, ItemSnapshot
+from tickster.snapshot.render import render_diff
 
 from .conftest import make_item, make_snapshot
 

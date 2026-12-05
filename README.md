@@ -137,15 +137,15 @@ Documentation:
 ```bash
 uv sync --extra dev                   # create .venv with dev dependencies
 uv run pytest                         # run the test suite
-uv run ruff check src tests           # lint
-uv run ruff format --check src tests  # format check
-uv run basedpyright src               # type check
+uv run ruff check tickster tests           # lint
+uv run ruff format --check tickster tests  # format check
+uv run basedpyright tickster               # type check
 ```
 
 CI (`.github/workflows/ci.yml`) runs lint, format check, type check, and tests
 on every push and pull request. Releases are automated with
 [release-please](https://github.com/googleapis/release-please) via
-`.github/workflows/release-please.yml`; the version lives in `src/_version.py`.
+`.github/workflows/release-please.yml`; the version lives in `tickster/_version.py`.
 
 An optional automated PR reviewer
 (`.github/workflows/pr-review-by-openhands.yml`) runs when a PR is opened,

@@ -2,7 +2,7 @@
 
 import pytest
 
-from src.history_legend import (
+from tickster.history_legend import (
     AI_CASE_RULE,
     ISSUE_CHARS,
     PR_CHARS,
@@ -10,10 +10,10 @@ from src.history_legend import (
     chars_text,
     history_legend,
 )
-from src.issue.history import AI_CHARS as ISSUE_AI_CHARS
-from src.issue.models import IssueActionType
-from src.pr.history import AI_CHARS as PR_AI_CHARS
-from src.pr.models import ActionType
+from tickster.issue.history import AI_CHARS as ISSUE_AI_CHARS
+from tickster.issue.models import IssueActionType
+from tickster.pr.history import AI_CHARS as PR_AI_CHARS
+from tickster.pr.models import ActionType
 
 
 def named(legend: str) -> list[str]:

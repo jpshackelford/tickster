@@ -2,8 +2,8 @@
 
 from datetime import UTC, datetime
 
-from src.board.config import BoardConfig, BoardsConfig
-from src.board.sync import merge_configs
+from tickster.board.config import BoardConfig, BoardsConfig
+from tickster.board.sync import merge_configs
 
 
 def test_merge_equal_missing_timestamp_prefers_different_local_board():

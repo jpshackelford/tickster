@@ -4,18 +4,18 @@ import re
 
 import pytest
 
-from src.issue.github_api import ISSUE_FIELDS_FRAGMENT
-from src.issue.history import process_issue_data
-from src.norms import store as norms_store
-from src.norms.schema import parse_norms
-from src.pr.github_api import PR_FIELDS_FRAGMENT
-from src.pr.history import process_pr_data
-from src.show.issue import build_issue_show
-from src.show.pr import build_pr_show
-from src.show.render import ISSUE_LEGEND, PR_LEGEND
-from src.snapshot.diff import diff_snapshots
 from tests.show.builders import comment, issue_node, login, pr_node, review, ts
 from tests.snapshot.conftest import make_item, make_snapshot
+from tickster.issue.github_api import ISSUE_FIELDS_FRAGMENT
+from tickster.issue.history import process_issue_data
+from tickster.norms import store as norms_store
+from tickster.norms.schema import parse_norms
+from tickster.pr.github_api import PR_FIELDS_FRAGMENT
+from tickster.pr.history import process_pr_data
+from tickster.show.issue import build_issue_show
+from tickster.show.pr import build_pr_show
+from tickster.show.render import ISSUE_LEGEND, PR_LEGEND
+from tickster.snapshot.diff import diff_snapshots
 
 DISCLOSURE = "created by an AI agent (OpenHands) on behalf of @alice"
 NORMS = parse_norms("""\

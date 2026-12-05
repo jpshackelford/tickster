@@ -2,22 +2,22 @@
 
 import pytest
 
-import src.board.macros as macros
-from src.board.config import BoardConfig, BoardsConfig
-from src.board.gist import boards_config_to_toml, toml_to_boards_config
-from src.board.models import COLUMN_AGENT_CODING, Item, ItemType, get_default_board_definition
-from src.board.rules import Rule, matches_rule
-from src.board.state import determine_column, explain_column
-from src.board.yaml_config import (
+import tickster.board.macros as macros
+from tickster.board.config import BoardConfig, BoardsConfig
+from tickster.board.gist import boards_config_to_toml, toml_to_boards_config
+from tickster.board.models import COLUMN_AGENT_CODING, Item, ItemType, get_default_board_definition
+from tickster.board.rules import Rule, matches_rule
+from tickster.board.state import determine_column, explain_column
+from tickster.board.yaml_config import (
     DEFAULT_TEMPLATE,
     load_board_from_string,
     save_board_definition,
 )
-from src.issue.config import is_bot_user
-from src.issue.history import _parse_timeline_item, process_issue_data
-from src.issue.models import IssueActionType
-from src.norms import store
-from src.norms.schema import parse_norms
+from tickster.issue.config import is_bot_user
+from tickster.issue.history import _parse_timeline_item, process_issue_data
+from tickster.issue.models import IssueActionType
+from tickster.norms import store
+from tickster.norms.schema import parse_norms
 
 
 def item(**kwargs) -> Item:
@@ -154,7 +154,7 @@ class TestBotDetection:
         assert is_bot_user("dependabot") is False
 
     def test_issue_bot_usernames_from_config(self, tmp_path, monkeypatch):
-        from src.issue import config as issue_config
+        from tickster.issue import config as issue_config
 
         cfg = tmp_path / "config.toml"
         cfg.write_text('[issue]\nbot_usernames = ["Automaton"]\n')
@@ -169,7 +169,7 @@ class TestBotDetection:
         assert is_bot_user("CI-runner") is False
 
     def test_union_of_all_sources(self, tmp_path, monkeypatch):
-        from src.issue import config as issue_config
+        from tickster.issue import config as issue_config
 
         cfg = tmp_path / "config.toml"
         cfg.write_text('[issue]\nbot_usernames = ["listed"]\n')

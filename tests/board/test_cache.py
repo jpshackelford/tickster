@@ -5,8 +5,8 @@ from pathlib import Path
 
 import pytest
 
-from src.board.cache import BoardCache
-from src.board.models import (
+from tickster.board.cache import BoardCache
+from tickster.board.models import (
     COLUMN_AGENT_CODING,
     COLUMN_BACKLOG,
     COLUMN_DONE,

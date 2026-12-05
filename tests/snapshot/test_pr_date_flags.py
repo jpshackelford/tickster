@@ -7,11 +7,11 @@ from datetime import UTC, datetime, timedelta
 
 import pytest
 
-from src.__main__ import main
-from src.pr.github_api import PRClient
-from src.pr.models import PRListResult
-from src.snapshot import store
-from src.snapshot.models import WindowScope
+from tickster.__main__ import main
+from tickster.pr.github_api import PRClient
+from tickster.pr.models import PRListResult
+from tickster.snapshot import store
+from tickster.snapshot.models import WindowScope
 
 NEW_FLAGS = [
     f"--{field}-{kind}"

@@ -2,9 +2,9 @@
 
 from datetime import UTC, datetime
 
-from src.pr.models import ActionType, TimelineEvent
-from src.review.models import ReviewInfo, ReviewStatus
-from src.review.status import compute_review_status
+from tickster.pr.models import ActionType, TimelineEvent
+from tickster.review.models import ReviewInfo, ReviewStatus
+from tickster.review.status import compute_review_status
 
 
 class TestComputeReviewStatus:
@@ -212,7 +212,7 @@ class TestReviewInfo:
 
     def test_status_priority_ordering(self):
         """Test that status priorities sort correctly."""
-        from src.pr.models import CIStatus
+        from tickster.pr.models import CIStatus
 
         now = datetime.now(UTC)
         infos = [
@@ -271,7 +271,7 @@ class TestReviewInfo:
 
     def test_status_priority_includes_merged_closed(self):
         """Test that MERGED and CLOSED have lower priority than open statuses."""
-        from src.pr.models import CIStatus
+        from tickster.pr.models import CIStatus
 
         now = datetime.now(UTC)
         infos = [

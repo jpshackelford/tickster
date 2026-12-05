@@ -9,15 +9,15 @@ from datetime import UTC, datetime, timedelta
 import pytest
 from rich.console import Console
 
-from src.snapshot.diff import diff_snapshots
-from src.snapshot.models import (
+from tickster.snapshot.diff import diff_snapshots
+from tickster.snapshot.models import (
     ChangeKind,
     ItemDelta,
     SnapshotScope,
     WindowScope,
     _delta_to_dict,
 )
-from src.snapshot.render import _render_note, render_diff
+from tickster.snapshot.render import _render_note, render_diff
 
 from .conftest import make_item, make_snapshot
 

@@ -3,7 +3,7 @@
 from datetime import UTC, datetime
 from unittest.mock import MagicMock, patch
 
-from src.pr.cli.list_cmd import (
+from tickster.pr.cli.list_cmd import (
     _format_ci_status,
     _format_duration,
     _format_relative_time,
@@ -11,7 +11,7 @@ from src.pr.cli.list_cmd import (
     _format_unresolved_threads,
     cmd_list,
 )
-from src.pr.models import CIStatus, PRInfo, PRListResult, PRState
+from tickster.pr.models import CIStatus, PRInfo, PRListResult, PRState
 
 
 class TestFormatCIStatus:
@@ -139,7 +139,7 @@ class TestCmdList:
 
     def test_returns_success_with_no_prs(self):
         """cmd_list should return 0 when no PRs found."""
-        with patch("src.pr.cli.list_cmd.PRClient") as mock_client_class:
+        with patch("tickster.pr.cli.list_cmd.PRClient") as mock_client_class:
             mock_client = MagicMock()
             mock_client.__enter__ = MagicMock(return_value=mock_client)
             mock_client.__exit__ = MagicMock(return_value=False)
@@ -151,7 +151,7 @@ class TestCmdList:
 
     def test_returns_success_with_prs(self):
         """cmd_list should return 0 when PRs are found."""
-        with patch("src.pr.cli.list_cmd.PRClient") as mock_client_class:
+        with patch("tickster.pr.cli.list_cmd.PRClient") as mock_client_class:
             mock_client = MagicMock()
             mock_client.__enter__ = MagicMock(return_value=mock_client)
             mock_client.__exit__ = MagicMock(return_value=False)
@@ -166,7 +166,7 @@ class TestCmdList:
 
     def test_uses_pr_refs_when_provided(self):
         """cmd_list should use get_prs_by_ref when pr_refs provided."""
-        with patch("src.pr.cli.list_cmd.PRClient") as mock_client_class:
+        with patch("tickster.pr.cli.list_cmd.PRClient") as mock_client_class:
             mock_client = MagicMock()
             mock_client.__enter__ = MagicMock(return_value=mock_client)
             mock_client.__exit__ = MagicMock(return_value=False)
@@ -184,8 +184,8 @@ class TestCmdList:
     def test_uses_reviewer_filter_when_provided(self):
         """cmd_list should use list_prs_for_reviewer when reviewer provided."""
         with (
-            patch("src.pr.cli.list_cmd.PRClient") as mock_client_class,
-            patch("src.pr.cli.list_cmd._get_repos", return_value=None),
+            patch("tickster.pr.cli.list_cmd.PRClient") as mock_client_class,
+            patch("tickster.pr.cli.list_cmd._get_repos", return_value=None),
         ):
             mock_client = MagicMock()
             mock_client.__enter__ = MagicMock(return_value=mock_client)
@@ -200,7 +200,7 @@ class TestCmdList:
 
     def test_handles_exception_gracefully(self):
         """cmd_list should return 1 and log error on exception."""
-        with patch("src.pr.cli.list_cmd.PRClient") as mock_client_class:
+        with patch("tickster.pr.cli.list_cmd.PRClient") as mock_client_class:
             mock_client = MagicMock()
             mock_client.__enter__ = MagicMock(return_value=mock_client)
             mock_client.__exit__ = MagicMock(return_value=False)
@@ -214,8 +214,8 @@ class TestCmdList:
     def test_passes_state_filter(self):
         """cmd_list should pass state filter to API."""
         with (
-            patch("src.pr.cli.list_cmd.PRClient") as mock_client_class,
-            patch("src.pr.cli.list_cmd._get_repos", return_value=None),
+            patch("tickster.pr.cli.list_cmd.PRClient") as mock_client_class,
+            patch("tickster.pr.cli.list_cmd._get_repos", return_value=None),
         ):
             mock_client = MagicMock()
             mock_client.__enter__ = MagicMock(return_value=mock_client)

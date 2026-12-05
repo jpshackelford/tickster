@@ -10,12 +10,12 @@ from rich.console import Console
 from rich.table import Table
 from rich.text import Text
 
-from src.__main__ import main
-from src.connection_paging import TRUNCATION_MARKER
-from src.history_legend import chars_text, history_legend
-from src.issue.cli import list_cmd as issue_cmd
-from src.issue.models import IssueInfo, IssueState
-from src.list_table import (
+from tickster.__main__ import main
+from tickster.connection_paging import TRUNCATION_MARKER
+from tickster.history_legend import chars_text, history_legend
+from tickster.issue.cli import list_cmd as issue_cmd
+from tickster.issue.models import IssueInfo, IssueState
+from tickster.list_table import (
     CROP_LEGEND,
     HISTORY_CROP_MARK,
     HISTORY_MIN_WIDTH,
@@ -24,14 +24,14 @@ from src.list_table import (
     print_fitted_table,
     print_note,
 )
-from src.pr.cli import list_cmd as pr_cmd
-from src.pr.models import CIStatus, PRInfo, PRState
-from src.pr.reviewers import REVIEWER_LEGEND
-from src.pr.step_types import StepResult, StepStatus
-from src.pr.steps import MARK_DONE, MARK_NA, STEP_LETTERS, STEPS_LEGEND, steps_mark
-from src.review.cli import list_cmd as review_cmd
-from src.review.models import ReviewInfo, ReviewStatus
-from src.show.render import ISSUE_LEGEND, PR_LEGEND
+from tickster.pr.cli import list_cmd as pr_cmd
+from tickster.pr.models import CIStatus, PRInfo, PRState
+from tickster.pr.reviewers import REVIEWER_LEGEND
+from tickster.pr.step_types import StepResult, StepStatus
+from tickster.pr.steps import MARK_DONE, MARK_NA, STEP_LETTERS, STEPS_LEGEND, steps_mark
+from tickster.review.cli import list_cmd as review_cmd
+from tickster.review.models import ReviewInfo, ReviewStatus
+from tickster.show.render import ISSUE_LEGEND, PR_LEGEND
 
 NOW = datetime.now(UTC) - timedelta(hours=23, minutes=30)
 SHORT = "oCc"

@@ -3,13 +3,13 @@ from datetime import date
 import httpx
 import pytest
 
-from src.__main__ import main
-from src.norms import source as norms_source
-from src.norms.cli import cmd_check, cmd_init, cmd_show, cmd_upgrade
-from src.norms.cli.commands import unmatched_globs
-from src.norms.schema import MIGRATIONS, parse_norms
 from tests.norms.conftest import ISSUE_EXAMPLE, git
 from tests.norms.test_github import V1, FakeGitHub
+from tickster.__main__ import main
+from tickster.norms import source as norms_source
+from tickster.norms.cli import cmd_check, cmd_init, cmd_show, cmd_upgrade
+from tickster.norms.cli.commands import unmatched_globs
+from tickster.norms.schema import MIGRATIONS, parse_norms
 
 TODAY = date(2026, 11, 5)
 
@@ -157,7 +157,7 @@ class TestInitFrom:
         monkeypatch.setenv("GITHUB_TOKEN", "tok")
         real = norms_source.fetch_source
         monkeypatch.setattr(
-            "src.norms.cli.commands.norms_source.fetch_source",
+            "tickster.norms.cli.commands.norms_source.fetch_source",
             lambda s, r: real(s, r, client=api.client()),
         )
         assert cmd_init(source="github:octo/hello", today=TODAY) == 0
@@ -178,7 +178,7 @@ class TestInitFrom:
         monkeypatch.setenv("GITHUB_TOKEN", "tok")
         real = norms_source.fetch_source
         monkeypatch.setattr(
-            "src.norms.cli.commands.norms_source.fetch_source",
+            "tickster.norms.cli.commands.norms_source.fetch_source",
             lambda s, r: real(s, r, client=client),
         )
         assert cmd_init(source="github:octo/hello", ref="NOSUCHREF") == 1
@@ -432,7 +432,7 @@ class TestUpgrade:
             d["ci"] = {"ignore_checks": d.pop("ignore_ci", [])}
             return d
 
-        monkeypatch.setattr("src.norms.cli.commands.CURRENT_SCHEMA", 2)
+        monkeypatch.setattr("tickster.norms.cli.commands.CURRENT_SCHEMA", 2)
         monkeypatch.setitem(MIGRATIONS, 1, step)
 
     def test_prints_migrated_file_without_writing(self, tmp_path, capsys, fake_v2):  # noqa: ARG002
@@ -451,7 +451,7 @@ class TestUpgrade:
         assert "Commit it" in capsys.readouterr().out
 
     def test_missing_step_is_an_error(self, tmp_path, capsys, monkeypatch):
-        monkeypatch.setattr("src.norms.cli.commands.CURRENT_SCHEMA", 2)
+        monkeypatch.setattr("tickster.norms.cli.commands.CURRENT_SCHEMA", 2)
         f = tmp_path / "t.toml"
         f.write_text("schema = 1\n")
         assert cmd_upgrade(str(f)) == 1

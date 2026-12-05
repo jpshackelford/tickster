@@ -1,6 +1,6 @@
 """`tkt repo` prints its errors to stderr, so stdout holds only results."""
 
-from src.repo.cli.commands import cmd_add, cmd_remove
+from tickster.repo.cli.commands import cmd_add, cmd_remove
 
 
 def test_add_without_repos_is_an_error_on_stderr(capsys):

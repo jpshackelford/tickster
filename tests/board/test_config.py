@@ -7,7 +7,7 @@ from pathlib import Path
 
 import pytest
 
-from src.board.config import (
+from tickster.board.config import (
     BoardConfig,
     BoardsConfig,
     BoardScope,
@@ -45,7 +45,7 @@ class TestResolveTktHome:
     def test_derived_paths_follow_env_at_import(self, tmp_path):
         """A fresh interpreter derives CONFIG_FILE, CACHE_FILE and BOARDS_DIR from TKT_HOME."""
         code = (
-            "from src.board import config, yaml_config;"
+            "from tickster.board import config, yaml_config;"
             "print(config.TKT_HOME);print(config.CONFIG_FILE);"
             "print(config.CACHE_FILE);print(yaml_config.BOARDS_DIR)"
         )
@@ -197,8 +197,8 @@ class TestBoardsConfig:
 def temp_config_dir(tmp_path, monkeypatch):
     """Create a temporary config directory."""
     config_file = tmp_path / "config.toml"
-    monkeypatch.setattr("src.board.config.CONFIG_FILE", config_file)
-    monkeypatch.setattr("src.board.config.TKT_HOME", tmp_path)
+    monkeypatch.setattr("tickster.board.config.CONFIG_FILE", config_file)
+    monkeypatch.setattr("tickster.board.config.TKT_HOME", tmp_path)
     return tmp_path, config_file
 
 

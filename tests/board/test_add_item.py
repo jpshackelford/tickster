@@ -4,9 +4,9 @@ from pathlib import Path
 
 import pytest
 
-import src.board.cache as cache_module
-import src.board.config as config_module
-from src.board.references import (
+import tickster.board.cache as cache_module
+import tickster.board.config as config_module
+from tickster.board.references import (
     ItemRef,
     ItemRefParseError,
     _resolve_number_ref,
@@ -219,11 +219,11 @@ class TestCmdAddItemSmoke:
 
     def test_cmd_add_item_without_config(self, mock_config_dir, capsys, monkeypatch):  # noqa: ARG002
         """Test that cmd_add_item fails gracefully without config."""
-        from src.board.cli import cmd_add_item
+        from tickster.board.cli import cmd_add_item
 
         # Mock get_github_username to avoid API call
         monkeypatch.setattr(
-            "src.board.cli._helpers.get_github_username",
+            "tickster.board.cli._helpers.get_github_username",
             lambda: "testuser",
         )
 
@@ -236,12 +236,12 @@ class TestCmdAddItemSmoke:
 
     def test_cmd_add_item_no_items(self, mock_config_dir, capsys, monkeypatch):  # noqa: ARG002
         """Test that cmd_add_item fails gracefully with empty item list."""
-        from src.board.cli import cmd_add_item
-        from src.board.config import BoardConfig, save_board_config
+        from tickster.board.cli import cmd_add_item
+        from tickster.board.config import BoardConfig, save_board_config
 
         # Mock get_github_username to avoid API call
         monkeypatch.setattr(
-            "src.board.cli._helpers.get_github_username",
+            "tickster.board.cli._helpers.get_github_username",
             lambda: "testuser",
         )
 
@@ -257,12 +257,12 @@ class TestCmdAddItemSmoke:
 
     def test_cmd_add_item_invalid_ref(self, mock_config_dir, capsys, monkeypatch):  # noqa: ARG002
         """Test that cmd_add_item fails gracefully with invalid reference."""
-        from src.board.cli import cmd_add_item
-        from src.board.config import BoardConfig, save_board_config
+        from tickster.board.cli import cmd_add_item
+        from tickster.board.config import BoardConfig, save_board_config
 
         # Mock get_github_username to avoid API call
         monkeypatch.setattr(
-            "src.board.cli._helpers.get_github_username",
+            "tickster.board.cli._helpers.get_github_username",
             lambda: "testuser",
         )
 
@@ -278,12 +278,12 @@ class TestCmdAddItemSmoke:
 
     def test_cmd_add_item_number_only_no_repos(self, mock_config_dir, capsys, monkeypatch):  # noqa: ARG002
         """Test that cmd_add_item fails gracefully with number but no repos."""
-        from src.board.cli import cmd_add_item
-        from src.board.config import BoardConfig, save_board_config
+        from tickster.board.cli import cmd_add_item
+        from tickster.board.config import BoardConfig, save_board_config
 
         # Mock get_github_username to avoid API call
         monkeypatch.setattr(
-            "src.board.cli._helpers.get_github_username",
+            "tickster.board.cli._helpers.get_github_username",
             lambda: "testuser",
         )
 
@@ -299,12 +299,12 @@ class TestCmdAddItemSmoke:
 
     def test_cmd_add_item_number_only_multiple_repos(self, mock_config_dir, capsys, monkeypatch):  # noqa: ARG002
         """Test error message when using number with multiple repos."""
-        from src.board.cli import cmd_add_item
-        from src.board.config import BoardConfig, save_board_config
+        from tickster.board.cli import cmd_add_item
+        from tickster.board.config import BoardConfig, save_board_config
 
         # Mock get_github_username to avoid API call
         monkeypatch.setattr(
-            "src.board.cli._helpers.get_github_username",
+            "tickster.board.cli._helpers.get_github_username",
             lambda: "testuser",
         )
 

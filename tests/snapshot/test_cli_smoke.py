@@ -7,8 +7,8 @@ import sys
 
 import pytest
 
-from src.__main__ import main
-from src.snapshot import store
+from tickster.__main__ import main
+from tickster.snapshot import store
 
 from .conftest import make_snapshot
 
@@ -53,9 +53,9 @@ def test_diff_include_unchanged_flag_parses(capsys):
 @pytest.mark.parametrize(
     ("module", "argv"),
     [
-        ("src.pr.cli", ["pr", "list"]),
-        ("src.issue.cli", ["issue", "list"]),
-        ("src.review.cli", ["review"]),
+        ("tickster.pr.cli", ["pr", "list"]),
+        ("tickster.issue.cli", ["issue", "list"]),
+        ("tickster.review.cli", ["review"]),
     ],
 )
 def test_diff_resolve_flag_reaches_the_list_command(module, argv, monkeypatch):

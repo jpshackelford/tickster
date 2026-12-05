@@ -4,10 +4,10 @@ from __future__ import annotations
 
 import pytest
 
-from src.__main__ import main
-from src.issue.github_api import IssueClient
-from src.pr.github_api import PRClient
-from src.review.github_api import ReviewClient
+from tickster.__main__ import main
+from tickster.issue.github_api import IssueClient
+from tickster.pr.github_api import PRClient
+from tickster.review.github_api import ReviewClient
 
 COMMANDS = [("issue", "list"), ("pr", "list"), ("review",)]
 LIST_FIELDS = "--created-{k} {p}, --updated-{k} {p} or --closed-{k} {p}"
@@ -146,9 +146,9 @@ def test_other_commands_keep_their_own_time_flags(monkeypatch):
         seen["scan"] = kwargs["since_days"]
         return 0
 
-    monkeypatch.setattr("src.show.cli.cmd_show", fake_show)
-    monkeypatch.setattr("src.pr.cli.cmd_changes", fake_changes)
-    monkeypatch.setattr("src.board.cli.cmd_scan", fake_scan)
+    monkeypatch.setattr("tickster.show.cli.cmd_show", fake_show)
+    monkeypatch.setattr("tickster.pr.cli.cmd_changes", fake_changes)
+    monkeypatch.setattr("tickster.board.cli.cmd_scan", fake_scan)
 
     assert main(["pr", "show", "o/r#7", "--since-time", "2026-11-05T10:00:00Z"]) == 0
     assert main(["pr", "changes", "o/r#7", "--since-sha", "deadbee"]) == 0

@@ -5,8 +5,8 @@ from unittest.mock import MagicMock
 
 import pytest
 
-from src.board.models import Item, ItemType
-from src.board.service import search_user_items, search_user_items_by_owner
+from tickster.board.models import Item, ItemType
+from tickster.board.service import search_user_items, search_user_items_by_owner
 
 
 @pytest.fixture
@@ -176,8 +176,8 @@ class TestCmdScanWithUserOrg:
     @pytest.fixture
     def setup_board_config(self, tmp_path, monkeypatch):
         """Set up temporary config for cmd_scan tests."""
-        import src.board.cache as cache_module
-        import src.board.config as config_module
+        import tickster.board.cache as cache_module
+        import tickster.board.config as config_module
 
         config_dir = tmp_path / ".tkt"
         config_dir.mkdir()
@@ -187,14 +187,14 @@ class TestCmdScanWithUserOrg:
         monkeypatch.setattr(cache_module, "CACHE_FILE", config_dir / "board-cache.db")
         monkeypatch.setenv("GITHUB_TOKEN", "test-token-fake")
 
-        from src.board.config import BoardConfig, save_board_config
+        from tickster.board.config import BoardConfig, save_board_config
 
         config = BoardConfig(name="test", project_id="PVT_test", project_number=1)
         save_board_config(config, "test")
 
     def test_repos_and_user_mutually_exclusive(self, setup_board_config):  # noqa: ARG002
         """Test that --repos and --user are mutually exclusive."""
-        from src.board.cli.scan import cmd_scan
+        from tickster.board.cli.scan import cmd_scan
 
         result = cmd_scan(
             repos=["owner/repo"],
@@ -206,7 +206,7 @@ class TestCmdScanWithUserOrg:
 
     def test_repos_and_org_mutually_exclusive(self, setup_board_config):  # noqa: ARG002
         """Test that --repos and --org are mutually exclusive."""
-        from src.board.cli.scan import cmd_scan
+        from tickster.board.cli.scan import cmd_scan
 
         result = cmd_scan(
             repos=["owner/repo"],
@@ -218,7 +218,7 @@ class TestCmdScanWithUserOrg:
 
     def test_user_and_org_mutually_exclusive(self, setup_board_config):  # noqa: ARG002
         """Test that --user and --org are mutually exclusive."""
-        from src.board.cli.scan import cmd_scan
+        from tickster.board.cli.scan import cmd_scan
 
         result = cmd_scan(
             repos=None,
@@ -230,7 +230,7 @@ class TestCmdScanWithUserOrg:
 
     def test_all_three_mutually_exclusive(self, setup_board_config):  # noqa: ARG002
         """Test that --repos, --user, and --org are all mutually exclusive."""
-        from src.board.cli.scan import cmd_scan
+        from tickster.board.cli.scan import cmd_scan
 
         result = cmd_scan(
             repos=["owner/repo"],

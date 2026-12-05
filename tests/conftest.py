@@ -6,9 +6,9 @@ from pathlib import Path
 
 import pytest
 
-from src.norms import store as norms_store
 from tests.show.builders import pr_node
 from tests.show.fake_github import FakeGitHub
+from tickster.norms import store as norms_store
 
 
 @pytest.fixture
@@ -36,5 +36,5 @@ def diff_timelines(monkeypatch) -> Generator[FakeGitHub, None, None]:
     fake = FakeGitHub("pullRequest", pr_node([]))
     monkeypatch.setenv("GITHUB_TOKEN", "test-token")
     monkeypatch.setenv("GITHUB_USERNAME", "alice")
-    monkeypatch.setattr("src.show.delta.GitHubClient", lambda *_: fake.client())
+    monkeypatch.setattr("tickster.show.delta.GitHubClient", lambda *_: fake.client())
     yield fake

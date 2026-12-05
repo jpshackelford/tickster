@@ -8,7 +8,7 @@ from pathlib import Path
 
 import pytest
 
-from src.__main__ import main
+from tickster.__main__ import main
 
 
 class _Parsed(Exception):

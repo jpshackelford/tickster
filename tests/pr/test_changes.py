@@ -7,12 +7,12 @@ from unittest.mock import patch
 import httpx
 import pytest
 
-from src.__main__ import main
-from src.board.github_api import GitHubClient
-from src.norms import store as norms_store
-from src.norms.model import Norms
-from src.norms.schema import parse_norms
-from src.pr.changes import (
+from tickster.__main__ import main
+from tickster.board.github_api import GitHubClient
+from tickster.norms import store as norms_store
+from tickster.norms.model import Norms
+from tickster.norms.schema import parse_norms
+from tickster.pr.changes import (
     REASON_ONLY_MERGES,
     REASON_ONLY_MERGES_AND_BASE,
     REASON_REWRITTEN,
@@ -488,7 +488,7 @@ class TestPrChanges:
 @pytest.fixture
 def run(capsys):
     def _run(fake: FakeGitHub, *args: str, since: str = SINCE) -> tuple[int, str, str]:
-        with patch("src.pr.cli.changes_cmd.ChangesClient", return_value=fake.client()):
+        with patch("tickster.pr.cli.changes_cmd.ChangesClient", return_value=fake.client()):
             code = main(["pr", "changes", "o/r#7", "--since-sha", since, *args])
         captured = capsys.readouterr()
         return code, captured.out, captured.err
@@ -608,7 +608,7 @@ class TestCli:
         assert out.splitlines()[1].startswith("significant: no")
 
     def test_error_exits_1_and_keeps_stdout_empty(self, capsys):
-        with patch("src.pr.cli.changes_cmd.ChangesClient", return_value=FakeGitHub().client()):
+        with patch("tickster.pr.cli.changes_cmd.ChangesClient", return_value=FakeGitHub().client()):
             code = main(["pr", "changes", "o/r#404", "--since-sha", SINCE, "--format", "json"])
 
         captured = capsys.readouterr()
@@ -801,7 +801,7 @@ class TestSinceShaFlag:
 
     def test_missing_since_sha_is_an_argparse_usage_error(self, capsys):
         with (
-            patch("src.pr.cli.changes_cmd.ChangesClient") as client,
+            patch("tickster.pr.cli.changes_cmd.ChangesClient") as client,
             pytest.raises(SystemExit) as exc,
         ):
             main(["pr", "changes", "o/r#7"])
@@ -825,7 +825,7 @@ class TestRemovedSinceFlag:
     )
     def test_exits_2_naming_the_replacement_without_a_github_call(self, args, capsys):
         with (
-            patch("src.pr.cli.changes_cmd.ChangesClient") as client,
+            patch("tickster.pr.cli.changes_cmd.ChangesClient") as client,
             pytest.raises(SystemExit) as exc,
         ):
             main(["pr", "changes", "o/r#7", *args])

@@ -7,9 +7,9 @@ import json
 import pytest
 from rich.console import Console
 
-from src.snapshot import store
-from src.snapshot.integration import SnapshotPlan
-from src.snapshot.models import KIND_PR, SnapshotScope
+from tickster.snapshot import store
+from tickster.snapshot.integration import SnapshotPlan
+from tickster.snapshot.models import KIND_PR, SnapshotScope
 
 from .conftest import make_item, make_snapshot
 

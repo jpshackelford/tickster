@@ -9,9 +9,9 @@ discovered and followed on demand.
 ```bash
 uv sync --extra dev                   # install
 uv run pytest -q                      # tests
-uv run ruff check src tests           # lint
-uv run ruff format --check src tests  # format
-uv run basedpyright src               # type check
+uv run ruff check tickster tests           # lint
+uv run ruff format --check tickster tests  # format
+uv run basedpyright tickster               # type check
 ```
 
 CI (`.github/workflows/ci.yml`) runs all four on every PR; all must be clean.

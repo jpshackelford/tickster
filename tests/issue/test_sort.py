@@ -11,11 +11,11 @@ import httpx
 import pytest
 from rich.console import Console
 
-from src.__main__ import main
-from src.issue.cli import list_cmd as issue_list
-from src.issue.github_api import IssueClient
-from src.issue.models import IssueInfo, IssueState
-from src.issue.sort import (
+from tickster.__main__ import main
+from tickster.issue.cli import list_cmd as issue_list
+from tickster.issue.github_api import IssueClient
+from tickster.issue.models import IssueInfo, IssueState
+from tickster.issue.sort import (
     SORT_CAP,
     VALID_KEYS,
     MissingRankError,
@@ -23,12 +23,12 @@ from src.issue.sort import (
     require_rank,
     sort_issues,
 )
-from src.norms.model import Labels, Norms
-from src.norms.store import set_loader
-from src.snapshot import store
-from src.snapshot.diff import diff_snapshots
-from src.snapshot.models import SnapshotScope
-from src.snapshot.render import sort_note
+from tickster.norms.model import Labels, Norms
+from tickster.norms.store import set_loader
+from tickster.snapshot import store
+from tickster.snapshot.diff import diff_snapshots
+from tickster.snapshot.models import SnapshotScope
+from tickster.snapshot.render import sort_note
 
 from ..snapshot.conftest import make_item, make_snapshot
 from ..snapshot.conftest import tkt_home as tkt_home
@@ -256,13 +256,13 @@ class _Client:
         return "octocat"
 
     def list_issues_by_author(self, author, **kw):  # noqa: ARG002
-        from src.issue.models import IssueListResult
+        from tickster.issue.models import IssueListResult
 
         self.seen.append(kw)
         return IssueListResult(issues=sort_issues(FIXTURE, kw["sort"] or ["-created"]))
 
     def get_issues_by_ref(self, refs):  # noqa: ARG002
-        from src.issue.models import IssueListResult
+        from tickster.issue.models import IssueListResult
 
         return IssueListResult(issues=list(reversed(FIXTURE)))
 
@@ -383,7 +383,7 @@ def test_sort_note_names_the_change():
     ],
 )
 def test_a_reversed_first_key_is_attached_to_the_flag(argv, expected):
-    from src.__main__ import _join_reversed_sort_keys
+    from tickster.__main__ import _join_reversed_sort_keys
 
     assert _join_reversed_sort_keys(argv) == expected
 

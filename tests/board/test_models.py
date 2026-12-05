@@ -1,6 +1,6 @@
 """Tests for board models."""
 
-from src.board.models import (
+from tickster.board.models import (
     COLUMN_CLOSED,
     COLUMN_ICEBOX,
     COLUMN_TRIAGE,

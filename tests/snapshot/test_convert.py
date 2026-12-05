@@ -6,7 +6,7 @@ from datetime import datetime
 
 import pytest
 
-from src.snapshot.convert import _iso_utc
+from tickster.snapshot.convert import _iso_utc
 
 
 def test_iso_utc_rejects_naive_datetime():

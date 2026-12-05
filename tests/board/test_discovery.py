@@ -1,7 +1,7 @@
 """Tests for project board candidate discovery."""
 
-from src.board.discovery import discover_outbound_refs
-from src.board.references import GitHubRef
+from tickster.board.discovery import discover_outbound_refs
+from tickster.board.references import GitHubRef
 
 
 class FakeBodyClient:

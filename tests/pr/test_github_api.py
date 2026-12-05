@@ -5,8 +5,8 @@ from unittest.mock import MagicMock, patch
 import httpx
 import pytest
 
-from src.pr.github_api import PRClient
-from src.pr.models import PRState
+from tickster.pr.github_api import PRClient
+from tickster.pr.models import PRState
 
 
 class TestBuildStateFilter:
@@ -16,8 +16,8 @@ class TestBuildStateFilter:
     def client(self):
         """Create a PRClient with mocked dependencies."""
         with (
-            patch("src.pr.github_api.get_github_token", return_value="test-token"),
-            patch("src.pr.github_api.GitHubClient"),
+            patch("tickster.pr.github_api.get_github_token", return_value="test-token"),
+            patch("tickster.pr.github_api.GitHubClient"),
         ):
             return PRClient(token="test-token")
 
@@ -118,8 +118,8 @@ class TestSearchPRs:
     def test_search_prs_returns_results(self, mock_graphql_response):
         """Test that search returns PRInfo objects."""
         with (
-            patch("src.pr.github_api.get_github_token", return_value="test-token"),
-            patch("src.pr.github_api.GitHubClient") as mock_client_class,
+            patch("tickster.pr.github_api.get_github_token", return_value="test-token"),
+            patch("tickster.pr.github_api.GitHubClient") as mock_client_class,
         ):
             mock_client = MagicMock()
             mock_client.graphql.return_value = mock_graphql_response
@@ -136,8 +136,8 @@ class TestSearchPRs:
     def test_search_prs_with_client_side_filter(self, mock_graphql_response):
         """Test that client-side filtering works correctly."""
         with (
-            patch("src.pr.github_api.get_github_token", return_value="test-token"),
-            patch("src.pr.github_api.GitHubClient") as mock_client_class,
+            patch("tickster.pr.github_api.get_github_token", return_value="test-token"),
+            patch("tickster.pr.github_api.GitHubClient") as mock_client_class,
         ):
             mock_client = MagicMock()
             mock_client.graphql.return_value = mock_graphql_response
@@ -163,9 +163,9 @@ class TestListPRsByAuthor:
     def test_resolves_me_to_current_user(self):
         """Test that 'me' is resolved to current user."""
         with (
-            patch("src.pr.github_api.get_github_token", return_value="test-token"),
-            patch("src.pr.github_api.GitHubClient") as mock_client_class,
-            patch("src.pr.github_api.get_github_username", return_value="currentuser"),
+            patch("tickster.pr.github_api.get_github_token", return_value="test-token"),
+            patch("tickster.pr.github_api.GitHubClient") as mock_client_class,
+            patch("tickster.pr.github_api.get_github_username", return_value="currentuser"),
         ):
             mock_client = MagicMock()
             mock_client.graphql.return_value = {
@@ -202,9 +202,9 @@ class TestDateQualifier:
 
     def test_author_query_includes_date_qualifier(self):
         with (
-            patch("src.pr.github_api.get_github_token", return_value="test-token"),
-            patch("src.pr.github_api.GitHubClient") as mock_client_class,
-            patch("src.pr.github_api.get_github_username", return_value="currentuser"),
+            patch("tickster.pr.github_api.get_github_token", return_value="test-token"),
+            patch("tickster.pr.github_api.GitHubClient") as mock_client_class,
+            patch("tickster.pr.github_api.get_github_username", return_value="currentuser"),
         ):
             mock_client = self._client_with_empty_response()
             mock_client_class.return_value = mock_client
@@ -222,8 +222,8 @@ class TestDateQualifier:
 
     def test_reviewer_query_includes_date_qualifier(self):
         with (
-            patch("src.pr.github_api.get_github_token", return_value="test-token"),
-            patch("src.pr.github_api.GitHubClient") as mock_client_class,
+            patch("tickster.pr.github_api.get_github_token", return_value="test-token"),
+            patch("tickster.pr.github_api.GitHubClient") as mock_client_class,
         ):
             mock_client = self._client_with_empty_response()
             mock_client_class.return_value = mock_client
@@ -244,9 +244,9 @@ class TestGetPRsByRef:
     def test_parses_pr_references(self):
         """Test that PR references are parsed correctly."""
         with (
-            patch("src.pr.github_api.get_github_token", return_value="test-token"),
-            patch("src.pr.github_api.GitHubClient") as mock_client_class,
-            patch("src.pr.github_api.get_github_username", return_value="testuser"),
+            patch("tickster.pr.github_api.get_github_token", return_value="test-token"),
+            patch("tickster.pr.github_api.GitHubClient") as mock_client_class,
+            patch("tickster.pr.github_api.get_github_username", return_value="testuser"),
         ):
             mock_client = MagicMock()
             mock_client.graphql.return_value = {
@@ -281,9 +281,9 @@ class TestGetPRsByRef:
     def test_handles_invalid_references_gracefully(self):
         """Test that invalid references are skipped with warning."""
         with (
-            patch("src.pr.github_api.get_github_token", return_value="test-token"),
-            patch("src.pr.github_api.GitHubClient") as mock_client_class,
-            patch("src.pr.github_api.get_github_username", return_value="testuser"),
+            patch("tickster.pr.github_api.get_github_token", return_value="test-token"),
+            patch("tickster.pr.github_api.GitHubClient") as mock_client_class,
+            patch("tickster.pr.github_api.get_github_username", return_value="testuser"),
         ):
             mock_client = MagicMock()
             mock_client_class.return_value = mock_client
@@ -355,8 +355,8 @@ class TestListPRsAllAuthors:
 
     def test_query_has_no_author_and_keeps_repo_state_and_date_qualifiers(self):
         with (
-            patch("src.pr.github_api.GitHubClient") as mock_client_class,
-            patch("src.pr.github_api.get_github_username", return_value="currentuser"),
+            patch("tickster.pr.github_api.GitHubClient") as mock_client_class,
+            patch("tickster.pr.github_api.get_github_username", return_value="currentuser"),
         ):
             mock_client = self._empty_search()
             mock_client_class.return_value = mock_client
@@ -381,8 +381,8 @@ class TestListPRsAllAuthors:
     @pytest.mark.parametrize("repos", [None, []])
     def test_refuses_an_unscoped_search(self, repos):
         with (
-            patch("src.pr.github_api.GitHubClient") as mock_client_class,
-            patch("src.pr.github_api.get_github_username", return_value="currentuser"),
+            patch("tickster.pr.github_api.GitHubClient") as mock_client_class,
+            patch("tickster.pr.github_api.get_github_username", return_value="currentuser"),
         ):
             mock_client = self._empty_search()
             mock_client_class.return_value = mock_client

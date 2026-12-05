@@ -2,9 +2,9 @@
 
 import pytest
 
-import src.board.macros  # noqa: F401 - Import macros to register them
-from src.board.models import Item, ItemType
-from src.board.rules import Rule, evaluate_rules, matches_rule, validate_rules
+import tickster.board.macros  # noqa: F401 - Import macros to register them
+from tickster.board.models import Item, ItemType
+from tickster.board.rules import Rule, evaluate_rules, matches_rule, validate_rules
 
 
 def make_item(**kwargs) -> Item:

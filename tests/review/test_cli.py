@@ -3,8 +3,8 @@
 from datetime import UTC, datetime
 from unittest.mock import MagicMock, patch
 
-from src.pr.models import CIStatus
-from src.review.cli.list_cmd import (
+from tickster.pr.models import CIStatus
+from tickster.review.cli.list_cmd import (
     WAIT_CRITICAL_SECONDS,
     WAIT_WARNING_SECONDS,
     _format_ci_status,
@@ -13,7 +13,7 @@ from src.review.cli.list_cmd import (
     _format_unresolved_threads,
     _format_wait_time,
 )
-from src.review.models import ReviewInfo, ReviewStatus
+from tickster.review.models import ReviewInfo, ReviewStatus
 
 
 class TestFormatDuration:
@@ -147,12 +147,12 @@ class TestFormatUnresolvedThreads:
 class TestCmdList:
     """Tests for cmd_list function."""
 
-    @patch("src.review.cli.list_cmd.ReviewClient")
-    @patch("src.review.cli.list_cmd._get_repos")
+    @patch("tickster.review.cli.list_cmd.ReviewClient")
+    @patch("tickster.review.cli.list_cmd._get_repos")
     def test_empty_result_no_action(self, mock_get_repos, mock_client_cls):
         """Test output when no PRs need action."""
-        from src.review.cli.list_cmd import cmd_list
-        from src.review.github_api import ReviewListResult
+        from tickster.review.cli.list_cmd import cmd_list
+        from tickster.review.github_api import ReviewListResult
 
         mock_get_repos.return_value = None
         mock_client = MagicMock()
@@ -169,12 +169,12 @@ class TestCmdList:
         result = cmd_list()
         assert result == 0
 
-    @patch("src.review.cli.list_cmd.ReviewClient")
-    @patch("src.review.cli.list_cmd._get_repos")
+    @patch("tickster.review.cli.list_cmd.ReviewClient")
+    @patch("tickster.review.cli.list_cmd._get_repos")
     def test_returns_reviews(self, mock_get_repos, mock_client_cls):
         """Test that reviews are displayed."""
-        from src.review.cli.list_cmd import cmd_list
-        from src.review.github_api import ReviewListResult
+        from tickster.review.cli.list_cmd import cmd_list
+        from tickster.review.github_api import ReviewListResult
 
         mock_get_repos.return_value = None
         mock_client = MagicMock()
@@ -209,12 +209,12 @@ class TestCmdList:
         assert result == 0
         mock_client.list_reviews.assert_called_once()
 
-    @patch("src.review.cli.list_cmd.ReviewClient")
-    @patch("src.review.cli.list_cmd._get_repos")
+    @patch("tickster.review.cli.list_cmd.ReviewClient")
+    @patch("tickster.review.cli.list_cmd._get_repos")
     def test_passes_all_reviews_flag(self, mock_get_repos, mock_client_cls):
         """Test that --all flag is passed to client."""
-        from src.review.cli.list_cmd import cmd_list
-        from src.review.github_api import ReviewListResult
+        from tickster.review.cli.list_cmd import cmd_list
+        from tickster.review.github_api import ReviewListResult
 
         mock_get_repos.return_value = None
         mock_client = MagicMock()
@@ -229,12 +229,12 @@ class TestCmdList:
         call_kwargs = mock_client.list_reviews.call_args[1]
         assert call_kwargs["include_all"] is True
 
-    @patch("src.review.cli.list_cmd.ReviewClient")
-    @patch("src.review.cli.list_cmd._get_repos")
+    @patch("tickster.review.cli.list_cmd.ReviewClient")
+    @patch("tickster.review.cli.list_cmd._get_repos")
     def test_passes_author_filter(self, mock_get_repos, mock_client_cls):
         """Test that --author is passed to client."""
-        from src.review.cli.list_cmd import cmd_list
-        from src.review.github_api import ReviewListResult
+        from tickster.review.cli.list_cmd import cmd_list
+        from tickster.review.github_api import ReviewListResult
 
         mock_get_repos.return_value = None
         mock_client = MagicMock()
@@ -248,12 +248,12 @@ class TestCmdList:
         call_kwargs = mock_client.list_reviews.call_args[1]
         assert call_kwargs["author"] == "alice"
 
-    @patch("src.review.cli.list_cmd.ReviewClient")
-    @patch("src.review.cli.list_cmd._get_repos")
+    @patch("tickster.review.cli.list_cmd.ReviewClient")
+    @patch("tickster.review.cli.list_cmd._get_repos")
     def test_passes_reviewer_filter(self, mock_get_repos, mock_client_cls):
         """Test that --reviewer is passed to client."""
-        from src.review.cli.list_cmd import cmd_list
-        from src.review.github_api import ReviewListResult
+        from tickster.review.cli.list_cmd import cmd_list
+        from tickster.review.github_api import ReviewListResult
 
         mock_get_repos.return_value = None
         mock_client = MagicMock()
@@ -267,11 +267,11 @@ class TestCmdList:
         call_kwargs = mock_client.list_reviews.call_args[1]
         assert call_kwargs["reviewer"] == "other-user"
 
-    @patch("src.review.cli.list_cmd.ReviewClient")
-    @patch("src.review.cli.list_cmd._get_repos")
+    @patch("tickster.review.cli.list_cmd.ReviewClient")
+    @patch("tickster.review.cli.list_cmd._get_repos")
     def test_handles_error(self, mock_get_repos, mock_client_cls):
         """Test error handling."""
-        from src.review.cli.list_cmd import cmd_list
+        from tickster.review.cli.list_cmd import cmd_list
 
         mock_get_repos.return_value = None
         mock_client = MagicMock()
@@ -283,12 +283,12 @@ class TestCmdList:
         result = cmd_list()
         assert result == 1
 
-    @patch("src.review.cli.list_cmd.ReviewClient")
-    @patch("src.review.cli.list_cmd._get_repos")
+    @patch("tickster.review.cli.list_cmd.ReviewClient")
+    @patch("tickster.review.cli.list_cmd._get_repos")
     def test_passes_exclude_authors(self, mock_get_repos, mock_client_cls):
         """Test that --exclude-author is passed to client."""
-        from src.review.cli.list_cmd import cmd_list
-        from src.review.github_api import ReviewListResult
+        from tickster.review.cli.list_cmd import cmd_list
+        from tickster.review.github_api import ReviewListResult
 
         mock_get_repos.return_value = None
         mock_client = MagicMock()
@@ -308,26 +308,26 @@ class TestGetRepos:
 
     def test_explicit_repos_returned(self):
         """Test that explicit repos take priority."""
-        from src.review.cli.list_cmd import _get_repos
+        from tickster.review.cli.list_cmd import _get_repos
 
         repos = ["owner/repo1", "owner/repo2"]
         result = _get_repos(repos, None)
         assert result == repos
 
-    @patch("src.pr.config.get_repos")
+    @patch("tickster.pr.config.get_repos")
     def test_board_repos_used(self, mock_get_repos):
         """Test that board repos are used when no explicit repos."""
-        from src.review.cli.list_cmd import _get_repos
+        from tickster.review.cli.list_cmd import _get_repos
 
         mock_get_repos.return_value = ["board/repo1", "board/repo2"]
         result = _get_repos(None, "my-board")
         assert result == ["board/repo1", "board/repo2"]
         mock_get_repos.assert_called_with("my-board")
 
-    @patch("src.pr.config.get_repos")
+    @patch("tickster.pr.config.get_repos")
     def test_no_repos_returns_none(self, mock_get_repos):
         """Test that None is returned when no repos available."""
-        from src.review.cli.list_cmd import _get_repos
+        from tickster.review.cli.list_cmd import _get_repos
 
         mock_get_repos.return_value = []
         result = _get_repos(None, None)

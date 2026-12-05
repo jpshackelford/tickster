@@ -10,9 +10,9 @@ from pathlib import Path
 
 import pytest
 
-from src.issue import dependencies
-from src.issue.history import process_issue_data
-from src.issue.models import Milestone
+from tickster.issue import dependencies
+from tickster.issue.history import process_issue_data
+from tickster.issue.models import Milestone
 
 FIXTURES = json.loads((Path(__file__).parent / "fixtures" / "dependency_facts.json").read_text())
 

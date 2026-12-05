@@ -3,9 +3,9 @@
 import httpx
 import pytest
 
-from src.board.cli import init
 from tests.board.test_cli_smoke import mock_config_dir  # noqa: F401
 from tests.board.test_graphql_retry import Handler, make_client
+from tickster.board.cli import init
 
 USER_OK = {"data": {"user": {"id": "U_1"}}}
 

@@ -542,9 +542,9 @@ $ tkt pr changes jpshackelford/tickster#60 --since-sha 75d1faa --ignore-path 'do
 jpshackelford/tickster#60 75d1faa..742dbea 1 commits 4 files +104 -4
 significant: yes (4 files, 108 changed lines)
 commit  742dbea --      openhands-agent fix(issue): default 'issue list' to open issues
-file    modified        +0      -1      --      src/__main__.py
-file    modified        +2      -1      --      src/issue/cli/list_cmd.py
-file    modified        +7      -2      --      src/snapshot/models.py
+file    modified        +0      -1      --      tickster/__main__.py
+file    modified        +2      -1      --      tickster/issue/cli/list_cmd.py
+file    modified        +7      -2      --      tickster/snapshot/models.py
 file    added   +95     -0      --      tests/snapshot/test_issue_default_state.py
 ```
 
@@ -580,7 +580,7 @@ Notes:
   A malformed `--since-sha` (not 7 to 40 hex characters, so also any branch or tag)
   exits 2 with `Error: --since-sha needs a commit SHA` on stderr, empty stdout, and
   no GitHub call.
-- The command is also a library function, `src.pr.changes.pr_changes`.
+- The command is also a library function, `tickster.pr.changes.pr_changes`.
 
 ### `tkt pr steps`
 
@@ -706,7 +706,7 @@ not been written yet.
   each impact line did, and the commits and files that made the change significant (first
   10 files; `and N more`) or the ignored ones.
 - On a merged or closed PR every step, report steps included, is `n/a`.
-- The command is also a library function, `src.pr.steps.evaluate_steps`.
+- The command is also a library function, `tickster.pr.steps.evaluate_steps`.
 
 ### `tkt pr show`
 
@@ -2088,7 +2088,7 @@ whatever `$COLUMNS` says; on a terminal it wraps. `--format json` and the `--dif
 `--watch` diff tables do not print it. A `Filters:` line sits under the table and its
 legends ([issue](#effective-filters-line), [pr](#effective-filters-line-tkt-pr-list),
 [review](#effective-filters-line-tkt-review)). The wording lives in
-`src/history_legend.py`; the `Legend:` block of `show` renders from the same table.
+`tickster/history_legend.py`; the `Legend:` block of `show` renders from the same table.
 
 ## Piping refs from stdin
 

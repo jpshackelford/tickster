@@ -7,12 +7,12 @@ from unittest.mock import patch
 
 import pytest
 
-from src.__main__ import main
-from src.board import config as board_config
-from src.norms import store as norms_store
-from src.norms.schema import parse_norms
 from tests.show.builders import comment, conn, issue_node, login, ts
 from tests.show.fake_github import FakeGitHub
+from tickster.__main__ import main
+from tickster.board import config as board_config
+from tickster.norms import store as norms_store
+from tickster.norms.schema import parse_norms
 
 REMOVED_FLAG = "--since-" + "snapshot"
 NORMS = parse_norms("""\
@@ -77,7 +77,7 @@ def env(monkeypatch, tmp_path):
 def show(capsys):
     def _show(node: dict | None, *args: str, ref: str = "o/r#40") -> tuple[int, str, str]:
         fake = FakeGitHub("issue", node)
-        with patch("src.show.cli.GitHubClient", return_value=fake.client()):
+        with patch("tickster.show.cli.GitHubClient", return_value=fake.client()):
             code = main(["issue", "show", ref, *args])
         captured = capsys.readouterr()
         return code, captured.out, captured.err
@@ -270,7 +270,7 @@ class TestClosingKeyword:
 
     def test_the_query_asks_for_closing_references(self):
         fake = FakeGitHub("issue", issue_node([]))
-        with patch("src.show.cli.GitHubClient", return_value=fake.client()):
+        with patch("tickster.show.cli.GitHubClient", return_value=fake.client()):
             main(["issue", "show", "o/r#40"])
 
         assert (
@@ -469,7 +469,7 @@ class TestRemovedSince:
         ids=["separate", "equals", "bare"],
     )
     def test_fails_at_parse_time_with_no_github_call(self, argv, capsys):
-        with patch("src.show.cli.GitHubClient") as client, pytest.raises(SystemExit) as exc:
+        with patch("tickster.show.cli.GitHubClient") as client, pytest.raises(SystemExit) as exc:
             main(["issue", "show", "o/r#40", *argv])
 
         captured = capsys.readouterr()
@@ -479,7 +479,7 @@ class TestRemovedSince:
         client.assert_not_called()
 
     def test_removed_flag_is_rejected_at_parse_time(self, capsys):
-        with patch("src.show.cli.GitHubClient") as client, pytest.raises(SystemExit) as exc:
+        with patch("tickster.show.cli.GitHubClient") as client, pytest.raises(SystemExit) as exc:
             main(["issue", "show", "o/r#40", REMOVED_FLAG, "issue/x"])
 
         captured = capsys.readouterr()

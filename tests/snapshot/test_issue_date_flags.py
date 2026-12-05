@@ -7,11 +7,11 @@ from datetime import UTC, datetime, timedelta
 
 import pytest
 
-from src.__main__ import main
-from src.issue.github_api import IssueClient
-from src.issue.models import IssueListResult
-from src.snapshot import store
-from src.snapshot.models import WindowScope
+from tickster.__main__ import main
+from tickster.issue.github_api import IssueClient
+from tickster.issue.models import IssueListResult
+from tickster.snapshot import store
+from tickster.snapshot.models import WindowScope
 
 NEW_FLAGS = [
     f"--{field}-{kind}"

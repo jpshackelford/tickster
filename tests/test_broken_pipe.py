@@ -15,7 +15,7 @@ def test_closed_stdout_exits_quietly():
     os.close(read_fd)
     try:
         proc = subprocess.run(
-            [sys.executable, "-m", "src", "--version"],
+            [sys.executable, "-m", "tickster", "--version"],
             stdout=write_fd,
             stderr=subprocess.PIPE,
             text=True,
@@ -35,7 +35,7 @@ def test_closed_stdout_exits_141_for_commands_that_print_with_rich(command, tmp_
     os.close(read_fd)
     try:
         proc = subprocess.run(
-            [sys.executable, "-m", "src", *command],
+            [sys.executable, "-m", "tickster", *command],
             stdout=write_fd,
             stderr=subprocess.PIPE,
             text=True,

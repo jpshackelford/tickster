@@ -7,11 +7,11 @@ import httpx
 import pytest
 from rich.console import Console
 
-from src.board import github_api
-from src.board.github_api import SEARCH_PAGE_SIZE, GitHubClient
-from src.issue.github_api import IssueClient
-from src.pr.cli import list_cmd as pr_list
-from src.review.github_api import ReviewClient
+from tickster.board import github_api
+from tickster.board.github_api import SEARCH_PAGE_SIZE, GitHubClient
+from tickster.issue.github_api import IssueClient
+from tickster.pr.cli import list_cmd as pr_list
+from tickster.review.github_api import ReviewClient
 
 
 def pr_node(n: int) -> dict:
