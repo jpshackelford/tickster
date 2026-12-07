@@ -5,12 +5,12 @@ from pathlib import Path
 
 import pytest
 
-from src.actors import ActorClass
-from src.norms import store as norms_store
-from src.show.issue import build_issue_show
-from src.show.models import Entry
-from src.show.pr import build_pr_show
 from tests.show.builders import issue_node, pr_node
+from tickster.actors import ActorClass
+from tickster.norms import store as norms_store
+from tickster.show.issue import build_issue_show
+from tickster.show.models import Entry
+from tickster.show.pr import build_pr_show
 
 USAGE = Path(__file__).parents[2] / "doc" / "usage.md"
 KEY_ROW = re.compile(r"^\|\s*`([^`]+)`\s*\|")

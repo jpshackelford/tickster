@@ -11,10 +11,10 @@ from typing import Any
 
 import pytest
 
-from src.__main__ import main
-from src.snapshot import store
-from src.snapshot.integration import EXIT_CHANGED, SnapshotPlan
 from tests.snapshot.test_list_cmd_watch import COMMANDS, FakeClient, fake_client
+from tickster.__main__ import main
+from tickster.snapshot import store
+from tickster.snapshot.integration import EXIT_CHANGED, SnapshotPlan
 
 CHANGED_EXIT = 10
 

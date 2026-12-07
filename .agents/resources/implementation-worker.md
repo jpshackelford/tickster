@@ -19,9 +19,9 @@ Current work is GitHub-only. Read the whole issue, including any **Scope** note 
 - Tests cover the issue's acceptance criteria, using recorded fixtures where the issue asks for them.
 - These all pass:
   - `uv run pytest -q`
-  - `uv run ruff check src tests`
-  - `uv run ruff format --check src tests`
-  - `uv run basedpyright src`
+  - `uv run ruff check tickster tests`
+  - `uv run ruff format --check tickster tests`
+  - `uv run basedpyright tickster`
 - The PR is a draft until local checks pass. The PR body links the issue with `Closes #N`.
 
 ## Release PRs

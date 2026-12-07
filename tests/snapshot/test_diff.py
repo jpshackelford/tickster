@@ -6,10 +6,10 @@ import json
 
 import pytest
 
-from src.issue.history import process_issue_data
-from src.snapshot.convert import item_from_issue
-from src.snapshot.diff import diff_snapshots
-from src.snapshot.models import ChangeKind, ItemSnapshot, SnapshotScope
+from tickster.issue.history import process_issue_data
+from tickster.snapshot.convert import item_from_issue
+from tickster.snapshot.diff import diff_snapshots
+from tickster.snapshot.models import ChangeKind, ItemSnapshot, SnapshotScope
 
 from .conftest import make_item, make_snapshot
 

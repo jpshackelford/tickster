@@ -4,10 +4,10 @@ from datetime import UTC, datetime
 
 import pytest
 
-from src.pr.models import CIStatus
-from src.review.github_api import ReviewClient
-from src.review.models import ReviewStatus
 from tests.pr.null_actor_cases import NULL_ACTOR_CASES, REVIEWER, make_pr_data
+from tickster.pr.models import CIStatus
+from tickster.review.github_api import ReviewClient
+from tickster.review.models import ReviewStatus
 
 
 class TestProcessPrForReviewer:
@@ -401,8 +401,8 @@ class TestReviewListResult:
 
     def test_action_count(self):
         """Test that action_count tracks actionable PRs."""
-        from src.review.github_api import ReviewListResult
-        from src.review.models import ReviewInfo
+        from tickster.review.github_api import ReviewListResult
+        from tickster.review.models import ReviewInfo
 
         now = datetime.now(UTC)
         reviews = [

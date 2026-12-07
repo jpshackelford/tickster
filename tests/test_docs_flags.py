@@ -7,7 +7,7 @@ from pathlib import Path
 
 import pytest
 
-from src.__main__ import main
+from tickster.__main__ import main
 
 ROOT = Path(__file__).resolve().parent.parent
 OLD_FLAG = re.compile(r"--(?:since|after|before|date-field)\b(?!-(?:snapshot|time|sha)\b)")

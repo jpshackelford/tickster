@@ -21,26 +21,26 @@ import httpx
 import pytest
 from rich.console import Console
 
-from src.__main__ import main
-from src.actors import ActorClass
-from src.board import config as board_config
-from src.board.github_api import GitHubClient
-from src.norms import store as norms_store
-from src.norms.model import Norms
-from src.norms.schema import parse_norms
-from src.pr.changes import REASON_ONLY_MERGES, ChangedFile, ChangesClient, PRChanges
-from src.pr.cli import changes_cmd, steps_cmd
-from src.pr.cli import list_cmd as pr_list
-from src.pr.history import process_pr_data
-from src.pr.models import PRInfo, PRListResult, PRState
-from src.pr.reports import (
+from tickster.__main__ import main
+from tickster.actors import ActorClass
+from tickster.board import config as board_config
+from tickster.board.github_api import GitHubClient
+from tickster.norms import store as norms_store
+from tickster.norms.model import Norms
+from tickster.norms.schema import parse_norms
+from tickster.pr.changes import REASON_ONLY_MERGES, ChangedFile, ChangesClient, PRChanges
+from tickster.pr.cli import changes_cmd, steps_cmd
+from tickster.pr.cli import list_cmd as pr_list
+from tickster.pr.history import process_pr_data
+from tickster.pr.models import PRInfo, PRListResult, PRState
+from tickster.pr.reports import (
     ReportFacts,
     all_step_names,
     needs_pr_files,
     step_names,
     tested_commits,
 )
-from src.pr.steps import (
+from tickster.pr.steps import (
     STEP_NAMES,
     StepResult,
     StepStatus,

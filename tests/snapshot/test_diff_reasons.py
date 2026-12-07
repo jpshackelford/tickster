@@ -8,12 +8,12 @@ from enum import Enum
 
 import pytest
 
-from src.pr.models import CIStatus
-from src.review.models import ReviewInfo, ReviewStatus
-from src.snapshot.convert import item_from_review, snapshot_from_issues, snapshot_from_prs
-from src.snapshot.diff import diff_snapshots
-from src.snapshot.models import ChangeKind, ItemSnapshot, Snapshot, SnapshotScope
-from src.snapshot.resolve import resolve_removed
+from tickster.pr.models import CIStatus
+from tickster.review.models import ReviewInfo, ReviewStatus
+from tickster.snapshot.convert import item_from_review, snapshot_from_issues, snapshot_from_prs
+from tickster.snapshot.diff import diff_snapshots
+from tickster.snapshot.models import ChangeKind, ItemSnapshot, Snapshot, SnapshotScope
+from tickster.snapshot.resolve import resolve_removed
 
 from .conftest import make_item, make_snapshot
 

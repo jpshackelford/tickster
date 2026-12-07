@@ -9,8 +9,8 @@ from pathlib import Path
 import pytest
 from rich.console import Console
 
-from src.snapshot import store
-from src.snapshot.cli import commands as cli
+from tickster.snapshot import store
+from tickster.snapshot.cli import commands as cli
 
 from .conftest import make_item, make_snapshot
 

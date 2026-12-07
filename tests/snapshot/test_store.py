@@ -6,8 +6,8 @@ import json
 
 import pytest
 
-from src.snapshot import store
-from src.snapshot.models import Snapshot
+from tickster.snapshot import store
+from tickster.snapshot.models import Snapshot
 
 from .conftest import make_item, make_snapshot
 

@@ -4,9 +4,9 @@ from __future__ import annotations
 
 import pytest
 
-from src.snapshot.diff import diff_snapshots
-from src.snapshot.models import SCHEMA_VERSION, ChangeKind, ItemDelta
-from src.snapshot.rows import ROW_FIELDS
+from tickster.snapshot.diff import diff_snapshots
+from tickster.snapshot.models import SCHEMA_VERSION, ChangeKind, ItemDelta
+from tickster.snapshot.rows import ROW_FIELDS
 
 from .conftest import make_item, make_snapshot
 

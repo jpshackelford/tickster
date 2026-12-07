@@ -15,7 +15,9 @@ PROBE = "TKT_DOTENV_PROBE"
 
 def _probe(cwd: Path, tmp_path: Path, **extra_env: str) -> str:
     script = tmp_path / "probe.py"
-    script.write_text(f"import os, src.__main__\nprint(os.environ.get({PROBE!r}, '<unset>'))\n")
+    script.write_text(
+        f"import os, tickster.__main__\nprint(os.environ.get({PROBE!r}, '<unset>'))\n"
+    )
     env = {k: v for k, v in os.environ.items() if k != PROBE}
     env["PYTHONPATH"] = str(REPO_ROOT)
     env.update(extra_env)

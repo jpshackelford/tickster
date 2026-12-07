@@ -5,8 +5,8 @@ from pathlib import Path
 
 import pytest
 
-from src.board.rules import Rule
-from src.board.yaml_config import (
+from tickster.board.rules import Rule
+from tickster.board.yaml_config import (
     BoardDefinition,
     ColumnDefinition,
     get_template,
@@ -327,8 +327,8 @@ class TestBoardDefinitionIntegration:
 
     def test_default_template_validates(self):
         """Test that default template rules are valid."""
-        import src.board.macros  # noqa: F401 - register macros
-        from src.board.rules import validate_rules
+        import tickster.board.macros  # noqa: F401 - register macros
+        from tickster.board.rules import validate_rules
 
         template = get_template("agent-workflow")
         board = load_board_from_string(template)

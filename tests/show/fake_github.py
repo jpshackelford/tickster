@@ -13,7 +13,7 @@ import re
 
 import httpx
 
-from src.board.github_api import GitHubClient
+from tickster.board.github_api import GitHubClient
 
 PAGE_SIZES = {
     "timelineItems": 100,

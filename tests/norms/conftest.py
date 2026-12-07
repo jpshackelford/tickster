@@ -5,7 +5,7 @@ from pathlib import Path
 
 import pytest
 
-from src.board import config as board_config
+from tickster.board import config as board_config
 
 ISSUE_EXAMPLE = """\
 schema = 1

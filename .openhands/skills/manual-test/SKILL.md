@@ -73,9 +73,9 @@ uv run tkt pr list --board oh --diff
 
 ```bash
 uv run pytest -q
-uv run ruff check src tests
-uv run ruff format --check src tests
-uv run basedpyright src
+uv run ruff check tickster tests
+uv run ruff format --check tickster tests
+uv run basedpyright tickster
 ```
 
 All four must be clean. Record the pytest count and any failures.
@@ -144,9 +144,9 @@ uv run tkt …
 | Check | Result |
 |---|---|
 | `uv run pytest -q` | {N} passed |
-| `uv run ruff check src tests` | clean |
-| `uv run ruff format --check src tests` | clean |
-| `uv run basedpyright src` | 0 errors, 0 warnings |
+| `uv run ruff check tickster tests` | clean |
+| `uv run ruff format --check tickster tests` | clean |
+| `uv run basedpyright tickster` | 0 errors, 0 warnings |
 
 ### Verdict
 
@@ -191,9 +191,9 @@ All {N} tests from the previous round still pass ✅.
 | Check | Result |
 |---|---|
 | `uv run pytest -q` | {N} passed |
-| `uv run ruff check src tests` | clean |
-| `uv run ruff format --check src tests` | clean |
-| `uv run basedpyright src` | 0 errors, 0 warnings |
+| `uv run ruff check tickster tests` | clean |
+| `uv run ruff format --check tickster tests` | clean |
+| `uv run basedpyright tickster` | 0 errors, 0 warnings |
 
 ### Verdict
 
@@ -230,7 +230,7 @@ Rule: **if a user cannot type it at a shell prompt, it is not a manual test.** I
 - Only CLI calls (`uv run tkt …`) count as manual tests.
 - Paste real output. Never paraphrase, never fabricate.
 - Test every new flag, subcommand, and output format the PR introduces.
-- Run `pytest`, `ruff check`, `ruff format --check`, and `basedpyright src` every round.
+- Run `pytest`, `ruff check`, `ruff format --check`, and `basedpyright tickster` every round.
 - Attribution line is required on every posted comment.
 - One comment per round. Do not edit prior rounds; post a new comment.
 

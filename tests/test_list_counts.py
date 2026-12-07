@@ -2,11 +2,11 @@
 
 import pytest
 
-from src.board.github_api import GitHubClient
-from src.issue.github_api import IssueClient
-from src.pr.github_api import PRClient
-from src.review.github_api import ReviewClient
 from tests.test_search_paging import FakeGitHub, issue_node, no_sleep, pr_node, serve  # noqa: F401
+from tickster.board.github_api import GitHubClient
+from tickster.issue.github_api import IssueClient
+from tickster.pr.github_api import PRClient
+from tickster.review.github_api import ReviewClient
 
 
 def labeled_issue(n: int) -> dict:

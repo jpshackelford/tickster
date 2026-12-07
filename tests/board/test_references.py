@@ -2,7 +2,7 @@
 
 import pytest
 
-from src.board.references import (
+from tickster.board.references import (
     GitHubRef,
     ItemRefParseError,
     parse_github_refs,

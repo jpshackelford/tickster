@@ -6,13 +6,13 @@ from pathlib import Path
 
 import pytest
 
-from src.board import config as board_config
-from src.snapshot.models import (
+from tickster.board import config as board_config
+from tickster.snapshot.models import (
     ItemSnapshot,
     Snapshot,
     SnapshotScope,
 )
-from src.snapshot.rows import item_url
+from tickster.snapshot.rows import item_url
 
 
 @pytest.fixture

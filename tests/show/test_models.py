@@ -4,7 +4,7 @@ from datetime import UTC, datetime
 
 import pytest
 
-from src.show.models import parse_time, trim_body
+from tickster.show.models import parse_time, trim_body
 
 
 class TestTrimBody:

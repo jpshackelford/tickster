@@ -9,7 +9,7 @@ from unittest.mock import patch
 import httpx
 import pytest
 
-from src.board.api_logging import (
+from tickster.board.api_logging import (
     LoggingTransport,
     _reset_sequence,
     _sanitize_headers,
@@ -67,14 +67,14 @@ class TestLogDirectory:
 
     def test_default_directory_follows_tkt_home(self, tmp_path, monkeypatch):
         """Default log directory is $TKT_HOME/api_logs/."""
-        monkeypatch.setattr("src.board.config.TKT_HOME", tmp_path)
+        monkeypatch.setattr("tickster.board.config.TKT_HOME", tmp_path)
         with patch.dict(os.environ, {}, clear=True):
             result = get_log_directory()
             assert result == tmp_path / "api_logs"
 
     def test_custom_directory_overrides_tkt_home(self, tmp_path, monkeypatch):
         """TKT_LOG_API_DIR wins over TKT_HOME."""
-        monkeypatch.setattr("src.board.config.TKT_HOME", tmp_path)
+        monkeypatch.setattr("tickster.board.config.TKT_HOME", tmp_path)
         with patch.dict(os.environ, {"TKT_LOG_API_DIR": "/tmp/my_logs"}):
             assert get_log_directory() == Path("/tmp/my_logs")
 

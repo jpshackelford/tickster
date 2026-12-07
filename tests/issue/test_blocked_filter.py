@@ -7,7 +7,7 @@ from unittest.mock import patch
 import httpx
 import pytest
 
-from src.issue.github_api import IssueClient
+from tickster.issue.github_api import IssueClient
 
 
 def _blocker(number: int, state: str) -> dict:

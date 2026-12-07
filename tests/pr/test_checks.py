@@ -6,16 +6,16 @@ from unittest.mock import patch
 import httpx
 import pytest
 
-from src.__main__ import main
-from src.pr.checks import (
+from tickster.__main__ import main
+from tickster.pr.checks import (
     ChecksClient,
     FailedCheck,
     PRChecks,
     extract_step_log,
     parse_pr_ref,
 )
-from src.pr.cli import checks_cmd
-from src.pr.models import CIStatus
+from tickster.pr.cli import checks_cmd
+from tickster.pr.models import CIStatus
 
 JOB_URL = "https://github.com/o/r/actions/runs/11/job/22"
 
@@ -455,7 +455,7 @@ class TestCliArgs:
     )
     def test_dispatches_to_cmd_checks(self, monkeypatch, flags, mode, tail):
         seen = {}
-        monkeypatch.setattr("src.pr.cli.cmd_checks", lambda **kw: seen.update(kw) or 0)
+        monkeypatch.setattr("tickster.pr.cli.cmd_checks", lambda **kw: seen.update(kw) or 0)
 
         assert main(["pr", "checks", "o/r#7", *flags]) == 0
         assert seen == {"ref": "o/r#7", "mode": mode, "tail": tail}

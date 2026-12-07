@@ -7,8 +7,8 @@ from collections.abc import Callable
 import httpx
 import pytest
 
-from src.board import github_api
-from src.board.github_api import (
+from tickster.board import github_api
+from tickster.board.github_api import (
     MAX_RETRY_WAIT,
     MIN_SEARCH_PAGE_SIZE,
     SEARCH_PAGE_SIZE,

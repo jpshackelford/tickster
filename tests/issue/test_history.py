@@ -4,7 +4,7 @@ from datetime import UTC, datetime
 
 import pytest
 
-from src.issue.history import (
+from tickster.issue.history import (
     _build_history_string,
     _deduplicate_consecutive,
     _find_last_activity,
@@ -13,7 +13,7 @@ from src.issue.history import (
     _select_linked_pr,
     process_issue_data,
 )
-from src.issue.models import IssueActionType, IssueState, TimelineEvent
+from tickster.issue.models import IssueActionType, IssueState, TimelineEvent
 
 
 class TestParseDatetime:

@@ -5,14 +5,14 @@ from io import StringIO
 
 from rich.console import Console
 
-from src.pr.cli.graph import (
+from tickster.pr.cli.graph import (
     _aggregate_by_week,
     _build_graph,
     _get_week_start,
     _is_first_week_of_month,
     render_merged_graph,
 )
-from src.pr.models import CIStatus, PRInfo, PRState
+from tickster.pr.models import CIStatus, PRInfo, PRState
 
 
 def _create_merged_pr(

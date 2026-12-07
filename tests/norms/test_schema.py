@@ -1,13 +1,13 @@
 import pytest
 
-from src.norms.model import CURRENT_SCHEMA, pattern_matches
-from src.norms.schema import (
+from tests.norms.conftest import ISSUE_EXAMPLE
+from tickster.norms.model import CURRENT_SCHEMA, pattern_matches
+from tickster.norms.schema import (
     dump_raw,
     migrate_raw,
     parse_norms,
     read_raw,
 )
-from tests.norms.conftest import ISSUE_EXAMPLE
 
 
 def keys(result, level):

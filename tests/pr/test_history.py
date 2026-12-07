@@ -4,7 +4,8 @@ from datetime import UTC, datetime
 
 import pytest
 
-from src.pr.history import (
+from tests.pr.null_actor_cases import NULL_ACTOR_CASES, PR_AUTHOR, make_pr_data
+from tickster.pr.history import (
     _build_history_string,
     _deduplicate_consecutive,
     _determine_ci_status,
@@ -14,8 +15,7 @@ from src.pr.history import (
     _parse_timeline_item,
     process_pr_data,
 )
-from src.pr.models import ActionType, CIStatus, TimelineEvent
-from tests.pr.null_actor_cases import NULL_ACTOR_CASES, PR_AUTHOR, make_pr_data
+from tickster.pr.models import ActionType, CIStatus, TimelineEvent
 
 
 class TestBuildHistoryString:

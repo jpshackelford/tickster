@@ -11,13 +11,13 @@ from typing import Any
 import pytest
 from rich.console import Console
 
-from src.board import config as board_config
-from src.norms import store as norms_store
-from src.norms.model import Actors, Norms
-from src.pr.cli import list_cmd as pr_list
-from src.pr.history import process_pr_data
-from src.pr.models import CIStatus, PRInfo, PRListResult, PRState
-from src.pr.reviewers import (
+from tickster.board import config as board_config
+from tickster.norms import store as norms_store
+from tickster.norms.model import Actors, Norms
+from tickster.pr.cli import list_cmd as pr_list
+from tickster.pr.history import process_pr_data
+from tickster.pr.models import CIStatus, PRInfo, PRListResult, PRState
+from tickster.pr.reviewers import (
     TEAM_UNKNOWN,
     ReviewerState,
     build_reviewers,
@@ -26,11 +26,11 @@ from src.pr.reviewers import (
     requested_reviewer_login,
     reviewer_changes,
 )
-from src.snapshot import store
-from src.snapshot.convert import item_from_pr
-from src.snapshot.diff import diff_snapshots
-from src.snapshot.models import Snapshot, SnapshotScope
-from src.snapshot.render import render_diff
+from tickster.snapshot import store
+from tickster.snapshot.convert import item_from_pr
+from tickster.snapshot.diff import diff_snapshots
+from tickster.snapshot.models import Snapshot, SnapshotScope
+from tickster.snapshot.render import render_diff
 
 OLD = "0945b15" + "0" * 33
 HEAD = "e66822d" + "0" * 33

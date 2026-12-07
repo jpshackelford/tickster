@@ -17,14 +17,14 @@ from unittest.mock import patch
 import pytest
 from rich.console import Console
 
-from src.__main__ import main
-from src.pr.cli import list_cmd as pr_list
-from src.pr.cli import steps_cmd
-from src.pr.models import CIStatus, PRInfo, PRListResult, PRState
-from src.show.pr import PR_SHOW_TIMELINE
-from src.snapshot import store
 from tests.show.builders import comment, pr_node, ts
 from tests.show.fake_github import FakeGitHub
+from tickster.__main__ import main
+from tickster.pr.cli import list_cmd as pr_list
+from tickster.pr.cli import steps_cmd
+from tickster.pr.models import CIStatus, PRInfo, PRListResult, PRState
+from tickster.show.pr import PR_SHOW_TIMELINE
+from tickster.snapshot import store
 
 LONG_BODY = "x" * 300
 BASELINE_ACTIVITY = datetime(2026, 11, 5, 12, 0, tzinfo=UTC)
@@ -143,7 +143,7 @@ class TestChangedRow:
         prs.prs = [_moved()]
         delta = _delta(_watch(capsys, "--events", "full"), "changed")
 
-        with patch("src.show.cli.GitHubClient", return_value=timeline.client()):
+        with patch("tickster.show.cli.GitHubClient", return_value=timeline.client()):
             code = main(
                 ["pr", "show", "o/r#7", "--since-time", BASELINE_ISO, "--max-body", "0"]
                 + ["--format", "json"]
@@ -254,7 +254,7 @@ class TestEventsOption:
 
 class TestTruncation:
     def test_the_timeline_cap_sets_events_truncated(self, prs, timeline, capsys, monkeypatch):
-        monkeypatch.setattr("src.show.pr.PR_SHOW_TIMELINE", replace(PR_SHOW_TIMELINE, cap=150))
+        monkeypatch.setattr("tickster.show.pr.PR_SHOW_TIMELINE", replace(PR_SHOW_TIMELINE, cap=150))
         timeline.item = pr_node(
             [comment("carol", ts(13 + i // 60, i % 60), "c") for i in range(250)]
         )

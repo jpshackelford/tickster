@@ -9,8 +9,8 @@ from typing import Any
 import pytest
 from rich.console import Console
 
-from src.pr.cli import list_cmd as pr_list
-from src.pr.models import CIStatus, PRInfo, PRListResult, PRState
+from tickster.pr.cli import list_cmd as pr_list
+from tickster.pr.models import CIStatus, PRInfo, PRListResult, PRState
 
 REAL_GET_REPOS = pr_list._get_repos
 NOW = datetime(2026, 10, 1, 12, 0, tzinfo=UTC)
@@ -152,7 +152,7 @@ def test_explicit_refs_print_only_the_ref_count(run):
 
 def test_board_repos_are_comma_joined(run, monkeypatch):
     monkeypatch.setattr(pr_list, "_get_repos", REAL_GET_REPOS)
-    monkeypatch.setattr("src.pr.config.get_repos", lambda _name: ["a/b", "c/d"])
+    monkeypatch.setattr("tickster.pr.config.get_repos", lambda _name: ["a/b", "c/d"])
     assert "repos=a/b,c/d" in _filters(run(board_name="mine"))[0]
 
 

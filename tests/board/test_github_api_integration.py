@@ -9,8 +9,8 @@ from unittest.mock import MagicMock, patch
 import httpx
 import pytest
 
-from src.board.github_api import GitHubClient, SearchResult
-from src.board.models import ItemType
+from tickster.board.github_api import GitHubClient, SearchResult
+from tickster.board.models import ItemType
 
 from .fixtures import load_fixture
 
@@ -535,7 +535,7 @@ class TestGitHubClientGraphQL:
             mock_post.return_value = MockResponse(partial_response)
 
             client = GitHubClient(token="test-token")
-            with caplog.at_level("WARNING", logger="src.board.github_api"):
+            with caplog.at_level("WARNING", logger="tickster.board.github_api"):
                 data = client.graphql("query { ... }")
             client.close()
 
@@ -712,7 +712,7 @@ class TestGitHubClientAuthentication:
         try:
             # Mock gh CLI to return nothing
             with (
-                patch("src.board.github_api._get_token_from_gh_cli", return_value=None),
+                patch("tickster.board.github_api._get_token_from_gh_cli", return_value=None),
                 pytest.raises(ValueError, match="GitHub token not available"),
             ):
                 GitHubClient()
@@ -726,7 +726,7 @@ class TestGetGitHubToken:
 
     def test_returns_env_var_first(self):
         """Test that GITHUB_TOKEN env var takes priority."""
-        from src.board.github_api import get_github_token
+        from tickster.board.github_api import get_github_token
 
         with patch.dict("os.environ", {"GITHUB_TOKEN": "env-token"}):
             assert get_github_token() == "env-token"
@@ -735,11 +735,11 @@ class TestGetGitHubToken:
         """Test fallback to gh CLI when env var not set."""
         import os
 
-        from src.board.github_api import get_github_token
+        from tickster.board.github_api import get_github_token
 
         original = os.environ.pop("GITHUB_TOKEN", None)
         try:
-            with patch("src.board.github_api._get_token_from_gh_cli") as mock_gh:
+            with patch("tickster.board.github_api._get_token_from_gh_cli") as mock_gh:
                 mock_gh.return_value = "gh-cli-token"
                 assert get_github_token() == "gh-cli-token"
         finally:
@@ -748,7 +748,7 @@ class TestGetGitHubToken:
 
     def test_gh_cli_returns_token(self):
         """Test _get_token_from_gh_cli extracts token from gh output."""
-        from src.board.github_api import _get_token_from_gh_cli
+        from tickster.board.github_api import _get_token_from_gh_cli
 
         mock_result = MagicMock()
         mock_result.returncode = 0
@@ -763,7 +763,7 @@ class TestGetGitHubToken:
 
     def test_gh_cli_returns_none_on_failure(self):
         """Test _get_token_from_gh_cli returns None on failure."""
-        from src.board.github_api import _get_token_from_gh_cli
+        from tickster.board.github_api import _get_token_from_gh_cli
 
         mock_result = MagicMock()
         mock_result.returncode = 1
@@ -774,7 +774,7 @@ class TestGetGitHubToken:
 
     def test_gh_cli_returns_none_when_not_installed(self):
         """Test _get_token_from_gh_cli returns None when gh not installed."""
-        from src.board.github_api import _get_token_from_gh_cli
+        from tickster.board.github_api import _get_token_from_gh_cli
 
         with patch("subprocess.run", side_effect=FileNotFoundError):
             assert _get_token_from_gh_cli() is None
@@ -785,14 +785,14 @@ class TestGetGitHubUsername:
 
     def test_returns_env_var_first(self):
         """Test that GITHUB_USERNAME env var takes priority."""
-        from src.board.github_api import get_github_username
+        from tickster.board.github_api import get_github_username
 
         with patch.dict("os.environ", {"GITHUB_USERNAME": "envuser"}):
             assert get_github_username() == "envuser"
 
     def test_falls_back_to_api(self):
         """Test fallback to API when env var not set."""
-        from src.board.github_api import get_github_username
+        from tickster.board.github_api import get_github_username
 
         fixture = load_fixture("user_response")
 
@@ -811,7 +811,7 @@ class TestGetGitHubUsername:
 
     def test_falls_back_to_gh_cli(self):
         """Test fallback to gh CLI when API fails."""
-        from src.board.github_api import get_github_username
+        from tickster.board.github_api import get_github_username
 
         with patch.dict("os.environ", {}, clear=False):
             import os
@@ -821,8 +821,8 @@ class TestGetGitHubUsername:
             try:
                 # Simulate API failure (no token) - mock both token and username from gh CLI
                 with (
-                    patch("src.board.github_api._get_token_from_gh_cli") as mock_token,
-                    patch("src.board.github_api._get_username_from_gh_cli") as mock_username,
+                    patch("tickster.board.github_api._get_token_from_gh_cli") as mock_token,
+                    patch("tickster.board.github_api._get_username_from_gh_cli") as mock_username,
                 ):
                     mock_token.return_value = None
                     mock_username.return_value = "ghuser"
@@ -835,7 +835,7 @@ class TestGetGitHubUsername:
 
     def test_gh_cli_returns_username(self):
         """Test _get_username_from_gh_cli extracts username from gh output."""
-        from src.board.github_api import _get_username_from_gh_cli
+        from tickster.board.github_api import _get_username_from_gh_cli
 
         mock_result = MagicMock()
         mock_result.returncode = 0
@@ -851,7 +851,7 @@ class TestGetGitHubUsername:
 
     def test_gh_cli_returns_none_on_failure(self):
         """Test _get_username_from_gh_cli returns None on failure."""
-        from src.board.github_api import _get_username_from_gh_cli
+        from tickster.board.github_api import _get_username_from_gh_cli
 
         mock_result = MagicMock()
         mock_result.returncode = 1
@@ -862,7 +862,7 @@ class TestGetGitHubUsername:
 
     def test_gh_cli_returns_none_when_not_installed(self):
         """Test _get_username_from_gh_cli returns None when gh not installed."""
-        from src.board.github_api import _get_username_from_gh_cli
+        from tickster.board.github_api import _get_username_from_gh_cli
 
         with patch("subprocess.run", side_effect=FileNotFoundError):
             assert _get_username_from_gh_cli() is None
@@ -871,7 +871,7 @@ class TestGetGitHubUsername:
         """Test _get_username_from_gh_cli returns None on timeout."""
         import subprocess
 
-        from src.board.github_api import _get_username_from_gh_cli
+        from tickster.board.github_api import _get_username_from_gh_cli
 
         with patch("subprocess.run", side_effect=subprocess.TimeoutExpired("gh", 10)):
             assert _get_username_from_gh_cli() is None

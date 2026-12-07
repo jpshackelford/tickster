@@ -14,14 +14,14 @@ from typing import Any
 import pytest
 from rich.console import Console
 
-from src.__main__ import main
-from src.issue.cli import list_cmd as issue_list
-from src.issue.models import IssueInfo, IssueListResult, IssueState
-from src.snapshot import store
-from src.snapshot.diff import diff_snapshots
-from src.snapshot.models import SnapshotScope
-from src.snapshot.render import blocked_filter_note
-from src.snapshot.resolve import resolve_removed
+from tickster.__main__ import main
+from tickster.issue.cli import list_cmd as issue_list
+from tickster.issue.models import IssueInfo, IssueListResult, IssueState
+from tickster.snapshot import store
+from tickster.snapshot.diff import diff_snapshots
+from tickster.snapshot.models import SnapshotScope
+from tickster.snapshot.render import blocked_filter_note
+from tickster.snapshot.resolve import resolve_removed
 
 from .conftest import make_item, make_snapshot
 

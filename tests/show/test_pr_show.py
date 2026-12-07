@@ -7,11 +7,6 @@ from unittest.mock import patch
 
 import pytest
 
-from src.__main__ import main
-from src.board import config as board_config
-from src.norms import store as norms_store
-from src.norms.schema import parse_norms
-from src.show.pr import PR_SHOW_TIMELINE
 from tests.show.builders import (
     C1,
     C2,
@@ -27,6 +22,11 @@ from tests.show.builders import (
     ts,
 )
 from tests.show.fake_github import FakeGitHub
+from tickster.__main__ import main
+from tickster.board import config as board_config
+from tickster.norms import store as norms_store
+from tickster.norms.schema import parse_norms
+from tickster.show.pr import PR_SHOW_TIMELINE
 
 REMOVED_FLAG = "--since-" + "snapshot"
 NORMS = parse_norms("""\
@@ -97,7 +97,7 @@ def env(monkeypatch, tmp_path):
 def show(capsys):
     def _show(node: dict | None, *args: str, ref: str = "o/r#7") -> tuple[int, str, str]:
         fake = FakeGitHub("pullRequest", node)
-        with patch("src.show.cli.GitHubClient", return_value=fake.client()):
+        with patch("tickster.show.cli.GitHubClient", return_value=fake.client()):
             code = main(["pr", "show", ref, *args])
         captured = capsys.readouterr()
         return code, captured.out, captured.err
@@ -362,7 +362,7 @@ class TestRemovedSince:
         ids=["separate", "equals", "bare"],
     )
     def test_fails_at_parse_time_with_no_github_call(self, argv, capsys):
-        with patch("src.show.cli.GitHubClient") as client, pytest.raises(SystemExit) as exc:
+        with patch("tickster.show.cli.GitHubClient") as client, pytest.raises(SystemExit) as exc:
             main(["pr", "show", "o/r#7", *argv])
 
         captured = capsys.readouterr()
@@ -372,7 +372,7 @@ class TestRemovedSince:
         client.assert_not_called()
 
     def test_removed_flag_is_rejected_at_parse_time(self, capsys):
-        with patch("src.show.cli.GitHubClient") as client, pytest.raises(SystemExit) as exc:
+        with patch("tickster.show.cli.GitHubClient") as client, pytest.raises(SystemExit) as exc:
             main(["pr", "show", "o/r#7", REMOVED_FLAG, "pr/x"])
 
         captured = capsys.readouterr()
@@ -486,7 +486,7 @@ class TestCompleteness:
         assert data["unresolved_threads"] == 130
 
     def test_timeline_past_the_cap_is_flagged(self, show, monkeypatch):
-        monkeypatch.setattr("src.show.pr.PR_SHOW_TIMELINE", replace(PR_SHOW_TIMELINE, cap=150))
+        monkeypatch.setattr("tickster.show.pr.PR_SHOW_TIMELINE", replace(PR_SHOW_TIMELINE, cap=150))
         comments = [comment("carol", ts(11 + i // 60, i % 60), str(i)) for i in range(250)]
 
         _, out, _ = show(pr_node(comments))

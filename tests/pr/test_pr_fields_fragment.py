@@ -7,9 +7,9 @@ logs rather than raises (#11), so selecting the Team branch is safe.
 
 import re
 
-from src.pr.github_api import PR_FIELDS_FRAGMENT
-from src.pr.history import process_pr_data
-from src.pr.models import ActionType
+from tickster.pr.github_api import PR_FIELDS_FRAGMENT
+from tickster.pr.history import process_pr_data
+from tickster.pr.models import ActionType
 
 
 def _strip_graphql_comments(fragment: str) -> str:

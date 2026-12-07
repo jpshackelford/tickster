@@ -13,13 +13,13 @@ from typing import Any
 import pytest
 from rich.console import Console
 
-from src.__main__ import main
-from src.issue.cli import list_cmd as issue_list
-from src.issue.models import IssueInfo, IssueListResult, IssueState
-from src.pr.cli import list_cmd as pr_list
-from src.pr.models import CIStatus, PRInfo, PRListResult, PRState
-from src.snapshot import store
-from src.snapshot.models import SnapshotScope
+from tickster.__main__ import main
+from tickster.issue.cli import list_cmd as issue_list
+from tickster.issue.models import IssueInfo, IssueListResult, IssueState
+from tickster.pr.cli import list_cmd as pr_list
+from tickster.pr.models import CIStatus, PRInfo, PRListResult, PRState
+from tickster.snapshot import store
+from tickster.snapshot.models import SnapshotScope
 
 NOW = datetime(2026, 10, 1, 12, 0, tzinfo=UTC)
 

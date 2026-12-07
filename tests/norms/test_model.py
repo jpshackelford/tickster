@@ -2,7 +2,7 @@ import re
 
 import pytest
 
-from src.norms.model import (
+from tickster.norms.model import (
     Actors,
     Labels,
     Norms,

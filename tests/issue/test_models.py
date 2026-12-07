@@ -4,7 +4,7 @@ from datetime import UTC, datetime
 
 import pytest
 
-from src.issue.models import (
+from tickster.issue.models import (
     IssueActionType,
     IssueInfo,
     IssueListResult,

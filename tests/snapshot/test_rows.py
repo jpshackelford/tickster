@@ -9,18 +9,18 @@ from pathlib import Path
 
 import pytest
 
-from src.issue.history import process_issue_data
-from src.issue.models import Milestone
-from src.norms import store as norms_store
-from src.pr.history import process_pr_data
-from src.pr.reviewers import ReviewerState
-from src.review.github_api import ReviewClient
-from src.show.issue import build_issue_show
-from src.show.pr import build_pr_show
-from src.snapshot.convert import item_from_issue, item_from_pr, item_from_review
-from src.snapshot.models import ItemSnapshot
-from src.snapshot.rows import ROW_FIELDS, item_url
 from tests.show.builders import HEAD, comment, conn, issue_node, login, pr_node, review, ts
+from tickster.issue.history import process_issue_data
+from tickster.issue.models import Milestone
+from tickster.norms import store as norms_store
+from tickster.pr.history import process_pr_data
+from tickster.pr.reviewers import ReviewerState
+from tickster.review.github_api import ReviewClient
+from tickster.show.issue import build_issue_show
+from tickster.show.pr import build_pr_show
+from tickster.snapshot.convert import item_from_issue, item_from_pr, item_from_review
+from tickster.snapshot.models import ItemSnapshot
+from tickster.snapshot.rows import ROW_FIELDS, item_url
 
 from .conftest import make_item
 
@@ -353,7 +353,7 @@ def test_a_snapshot_with_a_schema_1_file_is_discarded_end_to_end(tmp_path: Path)
     env = {"PATH": "/usr/bin:/bin", "TKT_HOME": str(tmp_path), "HOME": str(tmp_path)}
 
     proc = subprocess.run(
-        [sys.executable, "-m", "src", "snapshot", "show", "issue/hourly", "--format", "json"],
+        [sys.executable, "-m", "tickster", "snapshot", "show", "issue/hourly", "--format", "json"],
         capture_output=True,
         text=True,
         env=env,

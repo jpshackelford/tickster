@@ -12,11 +12,11 @@ from unittest.mock import MagicMock, patch
 import httpx
 import pytest
 
-import src.board.cache as cache_module
-import src.board.config as config_module
-from src.board.cache import BoardCache
-from src.board.config import BoardConfig, BoardScope, save_board_config
-from src.board.models import COLUMN_BACKLOG, COLUMN_HUMAN_REVIEW, ProjectInfo
+import tickster.board.cache as cache_module
+import tickster.board.config as config_module
+from tickster.board.cache import BoardCache
+from tickster.board.config import BoardConfig, BoardScope, save_board_config
+from tickster.board.models import COLUMN_BACKLOG, COLUMN_HUMAN_REVIEW, ProjectInfo
 
 from .fixtures import load_fixture
 
@@ -158,11 +158,11 @@ class TestCmdScanIntegration:
 
         monkeypatch.setattr(httpx, "Client", lambda **_kw: mock_client)
         monkeypatch.setattr(
-            "src.board.cli._helpers.get_github_username",
+            "tickster.board.cli._helpers.get_github_username",
             lambda: "testuser",
         )
 
-        from src.board.cli import cmd_scan
+        from tickster.board.cli import cmd_scan
 
         result = cmd_scan(dry_run=False, verbose=False)
 
@@ -206,9 +206,9 @@ class TestCmdScanIntegration:
 
         mock_client = MockHttpxClient(post_handler=post_handler)
         monkeypatch.setattr(httpx, "Client", lambda **_kw: mock_client)
-        monkeypatch.setattr("src.board.cli._helpers.get_github_username", lambda: "testuser")
+        monkeypatch.setattr("tickster.board.cli._helpers.get_github_username", lambda: "testuser")
 
-        from src.board.cli import cmd_scan
+        from tickster.board.cli import cmd_scan
 
         assert cmd_scan(since_days=since_days) == 0
 
@@ -266,11 +266,11 @@ class TestCmdScanIntegration:
 
         monkeypatch.setattr(httpx, "Client", lambda **_kw: mock_client)
         monkeypatch.setattr(
-            "src.board.cli._helpers.get_github_username",
+            "tickster.board.cli._helpers.get_github_username",
             lambda: "testuser",
         )
 
-        from src.board.cli import cmd_scan
+        from tickster.board.cli import cmd_scan
 
         result = cmd_scan(dry_run=False, verbose=False)
 
@@ -307,11 +307,11 @@ class TestCmdScanIntegration:
 
         monkeypatch.setattr(httpx, "Client", lambda **_kw: mock_client)
         monkeypatch.setattr(
-            "src.board.cli._helpers.get_github_username",
+            "tickster.board.cli._helpers.get_github_username",
             lambda: "testuser",
         )
 
-        from src.board.cli import cmd_scan
+        from tickster.board.cli import cmd_scan
 
         result = cmd_scan(dry_run=True, verbose=False)
 
@@ -374,11 +374,11 @@ class TestCmdScanIntegration:
 
         monkeypatch.setattr(httpx, "Client", lambda **_kw: mock_client)
         monkeypatch.setattr(
-            "src.board.cli._helpers.get_github_username",
+            "tickster.board.cli._helpers.get_github_username",
             lambda: "testuser",
         )
 
-        from src.board.cli import cmd_scan
+        from tickster.board.cli import cmd_scan
 
         result = cmd_scan(dry_run=True, verbose=True)
 
@@ -412,11 +412,11 @@ class TestCmdScanIntegration:
 
         monkeypatch.setattr(httpx, "Client", lambda **_kw: mock_client)
         monkeypatch.setattr(
-            "src.board.cli._helpers.get_github_username",
+            "tickster.board.cli._helpers.get_github_username",
             lambda: "testuser",
         )
 
-        from src.board.cli import cmd_scan
+        from tickster.board.cli import cmd_scan
 
         result = cmd_scan(dry_run=False, verbose=False)
 
@@ -434,7 +434,7 @@ class TestCmdStatusIntegration:
         config, cache = configured_board
 
         # Add some items to cache
-        from src.board.models import ItemType
+        from tickster.board.models import ItemType
 
         cache.upsert_item(
             repo="owner/repo",
@@ -464,7 +464,7 @@ class TestCmdStatusIntegration:
             column=COLUMN_HUMAN_REVIEW,
         )
 
-        from src.board.cli import cmd_status
+        from tickster.board.cli import cmd_status
 
         result = cmd_status(verbose=False, attention=False, json_output=False)
 
@@ -477,7 +477,7 @@ class TestCmdStatusIntegration:
         """Test that status can output JSON."""
         config, cache = configured_board
 
-        from src.board.models import ItemType
+        from tickster.board.models import ItemType
 
         cache.upsert_item(
             repo="owner/repo",
@@ -489,7 +489,7 @@ class TestCmdStatusIntegration:
             column=COLUMN_BACKLOG,
         )
 
-        from src.board.cli import cmd_status
+        from tickster.board.cli import cmd_status
 
         result = cmd_status(verbose=False, attention=False, json_output=True)
 
@@ -505,7 +505,7 @@ class TestCmdConfigIntegration:
 
     def test_config_shows_current_settings(self, configured_board, capsys):  # noqa: ARG002
         """Test that config shows current settings."""
-        from src.board.cli import cmd_config
+        from tickster.board.cli import cmd_config
 
         result = cmd_config()
 
@@ -520,14 +520,14 @@ class TestCmdConfigIntegration:
         config = BoardConfig(name="test", project_id="PVT_test")
         save_board_config(config, "test")
 
-        from src.board.cli import cmd_config
+        from tickster.board.cli import cmd_config
 
         result = cmd_config(action="repos", key="add", value="new/repo")
 
         assert result == 0
 
         # Verify repo was added
-        from src.board.config import load_board_config
+        from tickster.board.config import load_board_config
 
         updated = load_board_config()
         assert "new/repo" in updated.repos
@@ -538,7 +538,7 @@ class TestErrorHandling:
 
     def test_scan_without_config_fails(self, mock_config_dir, capsys):  # noqa: ARG002
         """Test that scan fails gracefully without configuration."""
-        from src.board.cli import cmd_scan
+        from tickster.board.cli import cmd_scan
 
         result = cmd_scan(dry_run=False)
 
@@ -566,11 +566,11 @@ class TestErrorHandling:
             patch.object(httpx.Client, "post", mock_post),
         ):
             monkeypatch.setattr(
-                "src.board.cli._helpers.get_github_username",
+                "tickster.board.cli._helpers.get_github_username",
                 lambda: "testuser",
             )
 
-            from src.board.cli import cmd_scan
+            from tickster.board.cli import cmd_scan
 
             # Should handle error without crashing
             result = cmd_scan(dry_run=False)

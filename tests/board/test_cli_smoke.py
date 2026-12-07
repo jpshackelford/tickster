@@ -12,8 +12,8 @@ from pathlib import Path
 
 import pytest
 
-import src.board.cache as cache_module
-import src.board.config as config_module
+import tickster.board.cache as cache_module
+import tickster.board.config as config_module
 
 
 @pytest.fixture
@@ -38,7 +38,7 @@ class TestBoardCommandsSmoke:
 
     def test_cmd_status_without_config(self, mock_config_dir, capsys):  # noqa: ARG002
         """Test that cmd_status fails gracefully without config."""
-        from src.board.cli import cmd_status
+        from tickster.board.cli import cmd_status
 
         result = cmd_status(verbose=False, attention=False, json_output=False)
 
@@ -49,7 +49,7 @@ class TestBoardCommandsSmoke:
 
     def test_cmd_config_runs(self, mock_config_dir, capsys):  # noqa: ARG002
         """Test that cmd_config runs without crashing."""
-        from src.board.cli import cmd_config
+        from tickster.board.cli import cmd_config
 
         result = cmd_config()
 
@@ -58,7 +58,7 @@ class TestBoardCommandsSmoke:
         assert "Configuration" in captured.out
 
     def test_config_set_without_board_is_one_error_line(self, mock_config_dir, capsys):
-        from src.board.cli import cmd_config
+        from tickster.board.cli import cmd_config
 
         result = cmd_config(action="set", key="username", value="bob")
 
@@ -70,7 +70,7 @@ class TestBoardCommandsSmoke:
 
     def test_cmd_templates_runs(self, mock_config_dir, capsys):  # noqa: ARG002
         """Test that cmd_templates runs without crashing."""
-        from src.board.cli import cmd_templates
+        from tickster.board.cli import cmd_templates
 
         result = cmd_templates()
 
@@ -80,7 +80,7 @@ class TestBoardCommandsSmoke:
 
     def test_cmd_macros_runs(self, mock_config_dir, capsys):  # noqa: ARG002
         """Test that cmd_macros runs without crashing."""
-        from src.board.cli import cmd_macros
+        from tickster.board.cli import cmd_macros
 
         result = cmd_macros()
 
@@ -91,7 +91,7 @@ class TestBoardCommandsSmoke:
 
     def test_cmd_scan_without_config_fails_gracefully(self, mock_config_dir, capsys):  # noqa: ARG002
         """Test that scan fails gracefully without configuration."""
-        from src.board.cli import cmd_scan
+        from tickster.board.cli import cmd_scan
 
         result = cmd_scan(dry_run=False)
 
@@ -102,7 +102,7 @@ class TestBoardCommandsSmoke:
 
     def test_cmd_sync_without_config_fails_gracefully(self, mock_config_dir, capsys):  # noqa: ARG002
         """Test that sync fails gracefully without configuration."""
-        from src.board.cli import cmd_sync
+        from tickster.board.cli import cmd_sync
 
         result = cmd_sync(full=False, dry_run=False, verbose=False)
 
@@ -113,11 +113,11 @@ class TestBoardCommandsSmoke:
 
     def test_cmd_init_without_args_shows_usage(self, mock_config_dir, capsys, monkeypatch):  # noqa: ARG002
         """Test that init without args shows usage info."""
-        from src.board.cli import cmd_init
+        from tickster.board.cli import cmd_init
 
         # Mock get_github_username to avoid API call
         monkeypatch.setattr(
-            "src.board.cli.init.get_github_username",
+            "tickster.board.cli.init.get_github_username",
             lambda: "testuser",
         )
 
@@ -145,7 +145,7 @@ class TestBoardCommandsSmoke:
         """
         from unittest.mock import MagicMock
 
-        from src.board.config import BoardConfig, load_board_config, save_board_config
+        from tickster.board.config import BoardConfig, load_board_config, save_board_config
 
         # First create a default board with some repos
         default_config = BoardConfig(
@@ -176,7 +176,7 @@ class TestBoardCommandsSmoke:
         mock_client.update_status_field_options.return_value = {"Backlog": "opt1"}
 
         monkeypatch.setattr(
-            "src.board.cli.init.get_github_username",
+            "tickster.board.cli.init.get_github_username",
             lambda: "testuser",
         )
 
@@ -185,12 +185,12 @@ class TestBoardCommandsSmoke:
         mock_context.__enter__ = MagicMock(return_value=mock_client)
         mock_context.__exit__ = MagicMock(return_value=False)
         monkeypatch.setattr(
-            "src.board.cli.init.GitHubClient",
+            "tickster.board.cli.init.GitHubClient",
             lambda: mock_context,
         )
 
         # Create a new board
-        from src.board.cli import cmd_init
+        from tickster.board.cli import cmd_init
 
         result = cmd_init(
             create_name="New Project",
@@ -208,8 +208,8 @@ class TestBoardCommandsSmoke:
 
     def test_cmd_config_repos_add(self, mock_config_dir, capsys):  # noqa: ARG002
         """Test adding a repo to watch list."""
-        from src.board.cli import cmd_config
-        from src.board.config import BoardConfig, save_board_config
+        from tickster.board.cli import cmd_config
+        from tickster.board.config import BoardConfig, save_board_config
 
         # First create a board
         config = BoardConfig(name="test", project_id="PVT_test")
@@ -223,8 +223,8 @@ class TestBoardCommandsSmoke:
 
     def test_cmd_config_repos_remove(self, mock_config_dir, capsys):  # noqa: ARG002
         """Test removing a repo from watch list."""
-        from src.board.cli import cmd_config
-        from src.board.config import BoardConfig, save_board_config
+        from tickster.board.cli import cmd_config
+        from tickster.board.config import BoardConfig, save_board_config
 
         # First create a board with repo
         config = BoardConfig(name="test", project_id="PVT_test", repos=["owner/repo"])
@@ -239,8 +239,8 @@ class TestBoardCommandsSmoke:
 
     def test_cmd_config_set(self, mock_config_dir, capsys):  # noqa: ARG002
         """Test setting a config value."""
-        from src.board.cli import cmd_config
-        from src.board.config import BoardConfig, save_board_config
+        from tickster.board.cli import cmd_config
+        from tickster.board.config import BoardConfig, save_board_config
 
         # First create a board
         config = BoardConfig(name="test", project_id="PVT_test")
@@ -254,7 +254,7 @@ class TestBoardCommandsSmoke:
 
     def test_cmd_apply_dry_run(self, mock_config_dir, capsys):  # noqa: ARG002
         """Test apply with dry run (no project configured)."""
-        from src.board.cli import cmd_apply
+        from tickster.board.cli import cmd_apply
 
         result = cmd_apply(
             config_file=None,
@@ -272,9 +272,9 @@ class TestBoardCommandsSmoke:
 @pytest.fixture
 def configured_board_for_status(mock_config_dir):
     """Set up a configured board for status tests."""
-    from src.board.cache import BoardCache
-    from src.board.config import BoardConfig, save_board_config
-    from src.board.models import COLUMN_BACKLOG, ItemType, ProjectInfo
+    from tickster.board.cache import BoardCache
+    from tickster.board.config import BoardConfig, save_board_config
+    from tickster.board.models import COLUMN_BACKLOG, ItemType, ProjectInfo
 
     config = BoardConfig(
         name="test",
@@ -314,7 +314,7 @@ class TestBoardCommandsWithConfig:
 
     def test_cmd_status_json_output(self, configured_board_for_status, capsys):  # noqa: ARG002
         """Test status command with JSON output."""
-        from src.board.cli import cmd_status
+        from tickster.board.cli import cmd_status
 
         result = cmd_status(verbose=False, attention=False, json_output=True)
 
@@ -329,7 +329,7 @@ class TestBoardCommandsWithConfig:
 
     def test_cmd_status_verbose(self, configured_board_for_status, capsys):  # noqa: ARG002
         """Test status command with verbose output."""
-        from src.board.cli import cmd_status
+        from tickster.board.cli import cmd_status
 
         result = cmd_status(verbose=True, attention=False, json_output=False)
 
@@ -339,7 +339,7 @@ class TestBoardCommandsWithConfig:
 
     def test_cmd_status_attention_filter(self, configured_board_for_status):  # noqa: ARG002
         """Test status command with attention filter."""
-        from src.board.cli import cmd_status
+        from tickster.board.cli import cmd_status
 
         result = cmd_status(verbose=False, attention=True, json_output=False)
 

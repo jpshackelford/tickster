@@ -1,6 +1,6 @@
 """Tests for issue config."""
 
-from src.issue.config import (
+from tickster.issue.config import (
     get_bot_usernames,
     is_bot_user,
 )

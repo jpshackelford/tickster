@@ -9,11 +9,11 @@ import logging
 
 import pytest
 
-from src.issue.cli import list_cmd as issue_list
-from src.pr.cli import list_cmd as pr_list
-from src.review.cli import list_cmd as review_list
-from src.snapshot import store
 from tests.snapshot.test_list_cmd_watch import COMMANDS, FakeClient, fake_client
+from tickster.issue.cli import list_cmd as issue_list
+from tickster.pr.cli import list_cmd as pr_list
+from tickster.review.cli import list_cmd as review_list
+from tickster.snapshot import store
 
 TOP_KEYS = ["schema", "filters", "total_count", "has_more", "items"]
 
@@ -181,7 +181,9 @@ def test_stdout_holds_only_the_document_with_a_warning_and_more_rows(
 ):
     class Noisy(FakeClient):
         def __enter__(self):
-            logging.getLogger("src.board.github_api").warning("Search page timed out; retrying")
+            logging.getLogger("tickster.board.github_api").warning(
+                "Search page timed out; retrying"
+            )
             return self
 
     _, cmd_list = COMMANDS[command]

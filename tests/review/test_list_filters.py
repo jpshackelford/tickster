@@ -9,10 +9,10 @@ from typing import Any
 import pytest
 from rich.console import Console
 
-from src.pr.models import CIStatus
-from src.review.cli import list_cmd as review_list
-from src.review.github_api import ReviewListResult
-from src.review.models import ReviewInfo, ReviewStatus
+from tickster.pr.models import CIStatus
+from tickster.review.cli import list_cmd as review_list
+from tickster.review.github_api import ReviewListResult
+from tickster.review.models import ReviewInfo, ReviewStatus
 
 REAL_GET_REPOS = review_list._get_repos
 NOW = datetime(2026, 10, 1, 12, 0, tzinfo=UTC)
@@ -143,7 +143,7 @@ def test_author_and_exclude_appear_only_when_set(run):
 
 def test_board_repos_are_comma_joined(run, monkeypatch):
     monkeypatch.setattr(review_list, "_get_repos", REAL_GET_REPOS)
-    monkeypatch.setattr("src.pr.config.get_repos", lambda _name: ["a/b", "c/d"])
+    monkeypatch.setattr("tickster.pr.config.get_repos", lambda _name: ["a/b", "c/d"])
     assert "repos=a/b,c/d" in _filters(run(board_name="mine"))[0]
 
 
